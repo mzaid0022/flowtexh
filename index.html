@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowTexh | Control Valves and Actuators</title>
+<meta name="description" content="FlowTexh supplies industrial valves and actuators, with engineering selection support and fast quotations.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0B1F3A;--c:#009CF9;--o:#F2631D;--s:#F4F7FA;--l:#DCE4EE;--m:#4A5A70}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--n);background:#fff}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(2rem,5vw,3.4rem)}
+h2{font-size:1.8rem;margin-bottom:20px}
+h3{font-size:1.05rem;margin-bottom:4px}
+p{color:var(--m)}
+a{color:inherit;text-decoration:none}
+
+header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--l);z-index:10}
+.w{max-width:1160px;margin:auto;padding:0 20px}
+header .w{display:flex;align-items:center;gap:20px;min-height:70px;flex-wrap:wrap}
+.br{display:flex;align-items:center;gap:8px;margin-right:auto}
+.mk{width:52px}.wm{width:130px}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem;font-weight:600}
+nav a:hover{color:var(--c)}
+
+section{padding:64px 0}
+.alt{background:var(--s)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--c);color:var(--n);border:1px solid var(--c);border-radius:6px;padding:10px 18px;font:600 .95rem Inter,sans-serif;cursor:pointer;transition:transform .12s ease,background .15s ease,border-color .15s ease}
+.b:hover{transform:translateY(-1px);filter:brightness(.97)}
+.b.g{background:#fff;border-color:var(--n);color:var(--n)}
+.b.g.picked{background:var(--n);color:#fff;border-color:var(--n)}
+
+/* Hero */
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
+.hero-media{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--l);box-shadow:0 16px 40px rgba(11,31,58,.12);background:var(--n);aspect-ratio:16/10}
+.hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-media .cap{position:absolute;inset:auto 0 0 0;padding:10px 14px;background:linear-gradient(transparent,rgba(11,31,58,.82));color:#fff;font-size:.76rem}
+.hero-media .cap a{text-decoration:underline;color:#d6e8ff}
+.hero-media .scene{display:none;width:100%;height:100%}
+.hero-media.off img,.hero-media.off .cap{display:none}
+.hero-media.off .scene{display:block}
+
+/* Wide banner + showcase gallery */
+.banner{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--l);background:var(--n);aspect-ratio:3/1;margin-bottom:18px}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.banner .cap{position:absolute;inset:auto 0 0 0;padding:8px 14px;background:linear-gradient(transparent,rgba(11,31,58,.78));color:#fff;font-size:.75rem}
+.banner .cap a{text-decoration:underline;color:#d6e8ff}
+.banner.off{display:none}
+
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.gal-card{background:#fff;border:1px solid var(--l);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px rgba(11,31,58,.04)}
+
+/* Product grid & cards */
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--l);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .18s ease,transform .18s ease}
+.card:hover{box-shadow:0 10px 26px rgba(11,31,58,.08);transform:translateY(-2px)}
+.card button{margin-top:auto;align-self:start}
+.tag{display:inline-block;align-self:start;font-size:.7rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--m);background:var(--s);border:1px solid var(--l);border-radius:999px;padding:2px 9px}
+
+/* Image figures + SVG fallback */
+figure{display:flex;flex-direction:column;gap:6px;margin:0}
+.frame{width:100%;height:195px;border-radius:8px;background:#fff;border:1px solid var(--l);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px;cursor:zoom-in}
+.gal-card .frame{height:210px}
+figure img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:transform .25s ease}
+.card:hover figure img,.gal-card:hover figure img{transform:scale(1.03)}
+.pic{display:none;width:100%;height:100%;background:var(--s);border-radius:6px}
+figure figcaption{font-size:.72rem;line-height:1.35;color:var(--m)}
+figure figcaption a{text-decoration:underline}
+figure.off .frame{cursor:default;padding:0}
+figure.off img,figure.off figcaption{display:none}
+figure.off .pic{display:block}
+
+/* Tabs, Search, Form */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--l);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;color:var(--n);font:600 .88rem Inter,sans-serif}
+.tabs [aria-pressed=true]{background:var(--n);color:#fff;border-color:var(--n)}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--l);border-radius:6px;background:#fff;color:var(--n)}
+label{font-size:.85rem;font-weight:600}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+.out-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 8px}
+
+details{border-bottom:1px solid var(--l);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+footer{background:var(--n);color:#fff;padding:44px 0}
+footer p{color:#c5d1e0}
+footer svg{width:190px;margin-bottom:10px}
+
+/* Lightbox modal */
+dialog#lb{border:0;border-radius:12px;padding:16px;max-width:min(92vw,920px);width:100%;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
+.lb-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.lb-head h3{margin:0}
+.lb-close{border:1px solid var(--l);background:#fff;color:var(--n);border-radius:6px;padding:4px 12px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.lb-img-wrap{background:#f8fafc;border:1px solid var(--l);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:12px;max-height:70vh;overflow:hidden}
+#lb-img{max-width:100%;max-height:66vh;object-fit:contain;display:block}
+#lb-cap{margin-top:8px;font-size:.82rem;color:var(--m)}
+#lb-cap a{text-decoration:underline}
+
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+@media(max-width:760px){.two,form{grid-template-columns:1fr}header nav{display:none}.banner{aspect-ratio:16/7}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <a class="br" href="#top">
+      <svg class="mk" viewBox="236 188 330 285" aria-hidden="true">
+        <defs>
+          <linearGradient id="n-flow-gradient" x1="240" y1="410" x2="562" y2="410" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#009CF9"/><stop offset="23%" stop-color="#009CF9"/>
+            <stop offset="37%" stop-color="#0B1F3A"/><stop offset="53%" stop-color="#0B1F3A"/>
+            <stop offset="67%" stop-color="#009CF9"/><stop offset="100%" stop-color="#009CF9"/>
+          </linearGradient>
+          <mask id="n-flow-clearance">
+            <rect width="800" height="800" fill="#FFFFFF"/>
+            <path d="M240 415C268 403,298 401,326 410C352 418,376 418,404 407C428 398,452 397,480 399L524 399L524 387L562 408L524 429L524 417L480 417C454 417,432 419,408 428C378 439,350 437,322 425C294 413,266 412,240 415Z" fill="#000000" stroke="#000000" stroke-width="11" stroke-linejoin="round"/>
+            <path d="M384 443C414 425,452 421,515 423C464 430,424 434,384 443Z" fill="#000000" stroke="#000000" stroke-width="8" stroke-linejoin="round"/>
+          </mask>
+        </defs>
+        <g id="valve-actuator-icon">
+          <rect x="386" y="192" width="28" height="13" rx="4" fill="#0B1F3A"/>
+          <path d="M318 231C318 212,352 203,400 203C448 203,482 212,482 231Z" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M380 204C370 211,365 220,364 231M420 204C430 211,435 220,436 231" fill="none" stroke="#0B1F3A" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M318 246C320 269,344 278,400 278C456 278,480 269,482 246Z" fill="#009CF9" stroke="#0B1F3A" stroke-width="7" stroke-linejoin="round"/>
+          <g fill="#0B1F3A">
+            <rect x="310" y="229" width="180" height="6.5" rx="3.25"/>
+            <rect x="310" y="240" width="180" height="6.5" rx="3.25"/>
+            <rect x="394" y="278" width="12" height="48"/>
+            <rect x="383" y="301" width="34" height="8" rx="3"/>
+            <rect x="354" y="325" width="92" height="9" rx="4"/>
+            <rect x="366" y="338" width="68" height="8" rx="3.5"/>
+          </g>
+          <g mask="url(#n-flow-clearance)">
+            <path d="M375 345V374M425 345V374" stroke="#0B1F3A" stroke-width="10"/>
+            <path d="M324 391H353M324 445H353M447 391H476M447 445H476" stroke="#0B1F3A" stroke-width="11"/>
+            <circle cx="400" cy="418" r="54" fill="none" stroke="#0B1F3A" stroke-width="11"/>
+            <g fill="#0B1F3A">
+              <rect x="294" y="368" width="10" height="100" rx="4"/>
+              <rect x="311" y="368" width="15" height="100" rx="4"/>
+              <rect x="474" y="368" width="15" height="100" rx="4"/>
+              <rect x="496" y="368" width="10" height="100" rx="4"/>
+            </g>
+          </g>
+          <path d="M356 409C374 411,392 404,405 394C398 410,378 420,356 415Z" fill="#F2631D"/>
+          <path d="M240 415C268 403,298 401,326 410C352 418,376 418,404 407C428 398,452 397,480 399L524 399L524 387L562 408L524 429L524 417L480 417C454 417,432 419,408 428C378 439,350 437,322 425C294 413,266 412,240 415Z" fill="url(#n-flow-gradient)"/>
+          <path d="M384 443C414 425,452 421,515 423C464 430,424 434,384 443Z" fill="#009CF9"/>
+        </g>
+      </svg>
+      <svg class="wm" viewBox="184 510 432 48" aria-label="FlowTexh">
+        <g id="brand-wordmark" fill="#0B1F3A">
+          <path d="M194.5 512H224.5V521H186.5V520A8 8 0 0 1 194.5 512ZM186.5 526H196.5V530H219.5V539H196.5V556H186.5Z"/>
+          <path d="M235.5 512H245.5V547H271.5V556H243.5A8 8 0 0 1 235.5 548Z"/>
+          <path fill-rule="evenodd" d="M290.5 512H320.5A8 8 0 0 1 328.5 520V548A8 8 0 0 1 320.5 556H290.5A8 8 0 0 1 282.5 548V520A8 8 0 0 1 290.5 512ZM294.5 521A2 2 0 0 0 292.5 523V545A2 2 0 0 0 294.5 547H316.5A2 2 0 0 0 318.5 545V523A2 2 0 0 0 316.5 521Z"/>
+          <polygon points="339.5,512 349.5,512 356.5,542 365.5,516 375.5,516 384.5,542 391.5,512 401.5,512 390.5,556 380.5,556 370.5,528 360.5,556 350.5,556"/>
+          <path d="M411.5 512H455.5V521H411.5ZM428.5 526H438.5V556H428.5Z"/>
+          <path d="M473.5 512H505.5V521H465.5V520A8 8 0 0 1 473.5 512ZM465.5 526H475.5V530H500.5V539H475.5V547H505.5V556H473.5A8 8 0 0 1 465.5 548Z"/>
+          <polygon points="516.5,512 528.5,512 537.5,526.5 546.5,512 558.5,512 543.5,534 558.5,556 546.5,556 537.5,541.5 528.5,556 516.5,556 531.5,534"/>
+          <path d="M569.5 512H579.5V530H603.5V512H613.5V556H603.5V539H579.5V556H569.5Z"/>
+        </g>
+      </svg>
+    </a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#industries">Industries</a>
+      <a href="#services">Services</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="b" href="#quote">Get a quote (<span id="n">0</span>)</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section>
+    <div class="w two">
+      <div>
+        <h1>Right valve. Right actuator. Quoted in minutes.</h1>
+        <p style="margin:18px 0 24px;font-size:1.1rem">Share your process requirements. Our engineers recommend a suitable valve and actuator configuration and prepare your quotation.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="b" href="#quote">Request a quotation</a>
+          <a class="b g" href="#products">View products</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img
+          src="https://www.valmet.com/contentassets/ee895ad19ceb4f498a2414228d890732/fc-neles-n1-valmet_3n9a5323-meta-1200x630.jpg"
+          alt="Industrial automated valve and heavy-duty actuator assembly"
+          referrerpolicy="no-referrer"
+          onerror="this.parentElement.classList.add('off')">
+        <div class="cap">Automated valve &amp; actuator assembly - Representative image via <a href="https://www.valmet.com/flowcontrol/valve-automation/actuators/" target="_blank" rel="noopener">Image source</a></div>
+        <svg class="scene" viewBox="0 0 560 420" role="img" aria-label="Illustration of a process plant with pipelines and control valves">
+          <rect width="560" height="420" fill="#0B1F3A"/>
+          <rect x="40" y="80" width="54" height="250" rx="27" fill="#1d3a63"/>
+          <path d="M40 120h54M40 165h54M40 210h54M40 255h54M40 300h54" stroke="#35598a" stroke-width="3"/>
+          <rect x="116" y="150" width="46" height="180" rx="23" fill="#1d3a63"/>
+          <path d="M116 190h46M116 235h46M116 280h46M116 325h46" stroke="#35598a" stroke-width="3"/>
+          <rect x="350" y="190" width="160" height="140" rx="18" fill="#1d3a63"/>
+          <path d="M350 230h160M350 275h160M350 320h160" stroke="#35598a" stroke-width="3"/>
+          <rect x="250" y="50" width="40" height="280" rx="20" fill="#1d3a63"/>
+          <path d="M250 90h40M250 135h40M250 180h40M250 225h40M250 270h40M250 315h40" stroke="#35598a" stroke-width="3"/>
+          <path d="M0 355H560M67 80V45H270V50M162 200H250M290 120H430V190" fill="none" stroke="#8aa4c6" stroke-width="14"/>
+          <g transform="translate(205 200)"><path d="M-22 -16L22 16V-16L-22 16Z" fill="#009CF9"/><path d="M0 0V-30" stroke="#fff" stroke-width="5"/><path d="M-18 -30Q-18 -52 0 -52T18 -30Z" fill="#F2631D"/></g>
+          <g transform="translate(360 120)"><path d="M-22 -16L22 16V-16L-22 16Z" fill="#009CF9"/><path d="M0 0V-30" stroke="#fff" stroke-width="5"/><path d="M-18 -30Q-18 -52 0 -52T18 -30Z" fill="#F2631D"/></g>
+          <g transform="translate(130 355)"><path d="M-22 -16L22 16V-16L-22 16Z" fill="#009CF9"/><path d="M0 0V-30" stroke="#fff" stroke-width="5"/><path d="M-18 -30Q-18 -52 0 -52T18 -30Z" fill="#F2631D"/></g>
+          <g transform="translate(300 355)"><path d="M-22 -16L22 16V-16L-22 16Z" fill="#009CF9"/><path d="M0 0V-30" stroke="#fff" stroke-width="5"/><path d="M-18 -30Q-18 -52 0 -52T18 -30Z" fill="#F2631D"/></g>
+          <g transform="translate(470 355)"><path d="M-22 -16L22 16V-16L-22 16Z" fill="#009CF9"/><path d="M0 0V-30" stroke="#fff" stroke-width="5"/><path d="M-18 -30Q-18 -52 0 -52T18 -30Z" fill="#F2631D"/></g>
+          <path d="M0 400H560" stroke="#35598a" stroke-width="4"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wide Banner & Featured Hardware Gallery -->
+  <section aria-label="Industrial valve and actuator showcase" style="padding-top:0">
+    <div class="w">
+      <div class="banner">
+        <img
+          src="https://www.valmet.com/contentassets/c55d71e06dce42e2abcb4b6eea308bf1/valmet-control-valves-hero-image-1800x600px-150dpi.jpg?format=webp&width=1290&quality=70"
+          alt="Control valves lined up in industrial piping"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          onerror="this.parentElement.classList.add('off')">
+        <div class="cap">Control valve line-up - Representative photo via <a href="https://www.valmet.com/flowcontrol/valves/control-valves/" target="_blank" rel="noopener">Image source</a></div>
+      </div>
+      <div class="gal-grid" id="gal"></div>
+      <p style="font-size:.8rem;margin-top:10px">Representative industry OEM photography shown for reference, not FlowTexh-manufactured units. Click any photo to inspect larger.</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="alt">
+    <div class="w">
+      <h2>Engineering-led supply</h2>
+      <p style="max-width:70ch;margin-bottom:28px">FlowTexh supplies control valves, isolation valves, pressure relief valves and actuators. Experienced engineers review your operating conditions before quoting.</p>
+      <div class="gr">
+        <div class="card"><h3>1. Share requirements</h3><p>Send media, line size, pressure, temperature or a datasheet.</p></div>
+        <div class="card"><h3>2. Engineer review</h3><p>We check valve type, trim, material and actuation.</p></div>
+        <div class="card"><h3>3. Receive quotation</h3><p>You get a technical and commercial offer to review.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products">
+    <div class="w">
+      <h2>Products</h2>
+      <div class="tabs" id="tabs"></div>
+      <input id="q" type="search" placeholder="Search valves, actuators, or service (e.g. cavitation, trunnion, steam)..." aria-label="Search products" style="margin-bottom:18px">
+      <div class="gr" id="list"></div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section id="industries" class="alt">
+    <div class="w">
+      <h2>Industries we serve</h2>
+      <div class="gr" id="ind"></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="w">
+      <h2>Services</h2>
+      <div class="gr">
+        <div class="card"><h3>Selection and sizing</h3><p>Datasheet review, valve sizing, and material and trim selection.</p></div>
+        <div class="card"><h3>Actuator pairing</h3><p>Torque or thrust matching, fail-safe action, positioners and solenoids.</p></div>
+        <div class="card"><h3>Spares and replacements</h3><p>Trim parts, gaskets and replacement valve sourcing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Form -->
+  <section id="quote" class="alt">
+    <div class="w">
+      <h2>Request a quotation</h2>
+      <p style="margin-bottom:20px">Not sure of the model? Describe the application and we will recommend one.</p>
+      <form id="f">
+        <label>Name<input name="Name" required></label>
+        <label>Company<input name="Company" required></label>
+        <label>Work email<input name="Email" type="email" required></label>
+        <label>Phone<input name="Phone" type="tel"></label>
+        <label class="full">Products<textarea name="Products" id="sel" rows="3" placeholder="Add from the catalogue or type here"></textarea></label>
+        <label>Line size<input name="Line size" placeholder="e.g. DN50 or 2 in"></label>
+        <label>Pressure class or rating<input name="Pressure" placeholder="e.g. PN40 or ASME Class 300"></label>
+        <label>Media<input name="Media" placeholder="e.g. Steam, sour gas, slurry"></label>
+        <label>Temperature (&deg;C)<input name="Temperature" placeholder="e.g. 220"></label>
+        <label class="full">Notes<textarea name="Notes" rows="3"></textarea></label>
+        <button class="b full">Prepare request</button>
+      </form>
+      <div id="out" hidden>
+        <div class="out-actions">
+          <p id="msg" role="status" style="margin:0;font-weight:600;color:var(--n)"></p>
+          <button type="button" class="b g" id="copy-btn">Copy text</button>
+        </div>
+        <textarea id="txt" rows="10" readonly aria-label="Your request"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="w">
+      <h2>FAQ</h2>
+      <details><summary>What if I don't know the model number?</summary><p>Send the process details you have. An engineer will ask for anything missing.</p></details>
+      <details><summary>Can I request several items?</summary><p>Yes. Add each product to the same request.</p></details>
+      <details><summary>What affects quotation time?</summary><p>Complete specifications are faster to quote. Special materials or severe service may need more review.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <svg viewBox="180 188 440 412" role="img" aria-label="FlowTexh Control Valves and Actuators">
+      <defs>
+        <linearGradient id="d-flow-gradient" x1="240" y1="410" x2="562" y2="410" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#009CF9"/><stop offset="23%" stop-color="#009CF9"/>
+          <stop offset="37%" stop-color="#FFFFFF"/><stop offset="53%" stop-color="#FFFFFF"/>
+          <stop offset="67%" stop-color="#009CF9"/><stop offset="100%" stop-color="#009CF9"/>
+        </linearGradient>
+        <mask id="d-flow-clearance">
+          <rect width="800" height="800" fill="#FFFFFF"/>
+          <path d="M240 415C268 403,298 401,326 410C352 418,376 418,404 407C428 398,452 397,480 399L524 399L524 387L562 408L524 429L524 417L480 417C454 417,432 419,408 428C378 439,350 437,322 425C294 413,266 412,240 415Z" fill="#000000" stroke="#000000" stroke-width="11" stroke-linejoin="round"/>
+          <path d="M384 443C414 425,452 421,515 423C464 430,424 434,384 443Z" fill="#000000" stroke="#000000" stroke-width="8" stroke-linejoin="round"/>
+        </mask>
+      </defs>
+      <g>
+        <rect x="386" y="192" width="28" height="13" rx="4" fill="#FFFFFF"/>
+        <path d="M318 231C318 212,352 203,400 203C448 203,482 212,482 231Z" fill="#0B1F3A" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M380 204C370 211,365 220,364 231M420 204C430 211,435 220,436 231" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M318 246C320 269,344 278,400 278C456 278,480 269,482 246Z" fill="#009CF9" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+        <g fill="#FFFFFF">
+          <rect x="310" y="229" width="180" height="6.5" rx="3.25"/>
+          <rect x="310" y="240" width="180" height="6.5" rx="3.25"/>
+          <rect x="394" y="278" width="12" height="48"/>
+          <rect x="383" y="301" width="34" height="8" rx="3"/>
+          <rect x="354" y="325" width="92" height="9" rx="4"/>
+          <rect x="366" y="338" width="68" height="8" rx="3.5"/>
+        </g>
+        <g mask="url(#d-flow-clearance)">
+          <path d="M375 345V374M425 345V374" stroke="#FFFFFF" stroke-width="10"/>
+          <path d="M324 391H353M324 445H353M447 391H476M447 445H476" stroke="#FFFFFF" stroke-width="11"/>
+          <circle cx="400" cy="418" r="54" fill="none" stroke="#FFFFFF" stroke-width="11"/>
+          <g fill="#FFFFFF">
+            <rect x="294" y="368" width="10" height="100" rx="4"/>
+            <rect x="311" y="368" width="15" height="100" rx="4"/>
+            <rect x="474" y="368" width="15" height="100" rx="4"/>
+            <rect x="496" y="368" width="10" height="100" rx="4"/>
+          </g>
+        </g>
+        <path d="M356 409C374 411,392 404,405 394C398 410,378 420,356 415Z" fill="#F2631D"/>
+        <path d="M240 415C268 403,298 401,326 410C352 418,376 418,404 407C428 398,452 397,480 399L524 399L524 387L562 408L524 429L524 417L480 417C454 417,432 419,408 428C378 439,350 437,322 425C294 413,266 412,240 415Z" fill="url(#d-flow-gradient)"/>
+        <path d="M384 443C414 425,452 421,515 423C464 430,424 434,384 443Z" fill="#009CF9"/>
+      </g>
+      <g fill="#FFFFFF">
+        <path d="M194.5 512H224.5V521H186.5V520A8 8 0 0 1 194.5 512ZM186.5 526H196.5V530H219.5V539H196.5V556H186.5Z"/>
+        <path d="M235.5 512H245.5V547H271.5V556H243.5A8 8 0 0 1 235.5 548Z"/>
+        <path fill-rule="evenodd" d="M290.5 512H320.5A8 8 0 0 1 328.5 520V548A8 8 0 0 1 320.5 556H290.5A8 8 0 0 1 282.5 548V520A8 8 0 0 1 290.5 512ZM294.5 521A2 2 0 0 0 292.5 523V545A2 2 0 0 0 294.5 547H316.5A2 2 0 0 0 318.5 545V523A2 2 0 0 0 316.5 521Z"/>
+        <polygon points="339.5,512 349.5,512 356.5,542 365.5,516 375.5,516 384.5,542 391.5,512 401.5,512 390.5,556 380.5,556 370.5,528 360.5,556 350.5,556"/>
+        <path d="M411.5 512H455.5V521H411.5ZM428.5 526H438.5V556H428.5Z"/>
+        <path d="M473.5 512H505.5V521H465.5V520A8 8 0 0 1 473.5 512ZM465.5 526H475.5V530H500.5V539H475.5V547H505.5V556H473.5A8 8 0 0 1 465.5 548Z"/>
+        <polygon points="516.5,512 528.5,512 537.5,526.5 546.5,512 558.5,512 543.5,534 558.5,556 546.5,556 537.5,541.5 528.5,556 516.5,556 531.5,534"/>
+        <path d="M569.5 512H579.5V530H603.5V512H613.5V556H603.5V539H579.5V556H569.5Z"/>
+      </g>
+      <text x="400" y="592" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="22" font-weight="600" fill="#FFFFFF">CONTROL VALVES &amp; ACTUATORS</text>
+    </svg>
+    <p>Control valves and actuators, selected with engineering support.</p>
+    <p>&copy; 2026 FlowTexh</p>
+  </div>
+</footer>
+
+<!-- Image Lightbox -->
+<dialog id="lb" aria-labelledby="lb-title">
+  <div class="lb-head">
+    <h3 id="lb-title"></h3>
+    <button type="button" class="lb-close" id="lb-close">Close</button>
+  </div>
+  <div class="lb-img-wrap">
+    <img id="lb-img" alt="" referrerpolicy="no-referrer">
+  </div>
+  <p id="lb-cap"></p>
+</dialog>
+
+<script>
+const SALES_EMAIL = ""; // UPDATE: your sales email
+
+const P = `Isolation|Ball valves|Quarter-turn on/off service; floating or trunnion mounted.
+Isolation|Butterfly valves|Compact quarter-turn valves; lined, high-performance or triple offset.
+Isolation|Gate valves|Full-open or full-closed isolation with low pressure drop.
+Isolation|Globe valves|Straight or angle pattern for shut-off and regulation.
+Isolation|Check valves|Prevent reverse flow.
+Isolation|Plug and diaphragm valves|Options for slurry, viscous or corrosive media.
+Control|Globe control valves|Cage-trim modulating control.
+Control|Three-way control valves|Mixing or diverting service.
+Control|Severe service control valves|Multi-stage trim to manage cavitation and noise.
+Control|Choke valves|High pressure-drop flow control, including wellhead service.
+Relief|Spring-loaded relief valves|Conventional or balanced-bellows overpressure protection.
+Relief|Pilot-operated relief valves|Tight shut-off close to set pressure.
+Steam|Desuperheaters|Reduce steam temperature using spray water.
+Steam|Turbine bypass valves|Pressure reduction with temperature conditioning.
+Actuators|Pneumatic actuators|Linear or quarter-turn; single or double acting.
+Actuators|Electric actuators|Motor-driven linear or rotary operation.
+Actuators|Hydraulic actuators|High thrust or torque applications.
+Actuators|Positioners and limit switches|Position control and feedback accessories.`.split('\n').map(x => x.split('|'));
+
+// Original vector artwork kept as automatic offline/fallback graphics
+const N='fill="#0B1F3A"',C='fill="#009CF9"',S='stroke="#0B1F3A" stroke-width="6" fill="none"';
+const pipe=`<path ${N} d="M20 82h40v36H20zM180 82h40v36h-40z"/><path ${N} d="M54 72h10v56H54zM176 72h10v56h-10z"/>`;
+const wheel=`<path ${S} d="M120 72V30M92 30h56"/>`,dia=`<path ${S} d="M120 74V44"/><path ${C} d="M82 44q0-32 38-32t38 32z"/><path ${N} d="M78 42h84v8H78z"/>`;
+const bow=`<path ${C} d="M64 76L120 100L64 124ZM176 76L120 100L176 124Z"/>`;
+const body=i=>pipe+`<path ${C} d="M64 76q56-24 112 0v48q-56 24-112 0z"/>`+i;
+const ART={
+"Ball valves":body(`<circle cx="120" cy="100" r="28" fill="#fff" stroke="#0B1F3A" stroke-width="6"/><path ${S} d="M120 72V48h50"/>`),
+"Butterfly valves":pipe+`<circle cx="120" cy="100" r="46" ${S}/><ellipse ${C} cx="120" cy="100" rx="14" ry="42" transform="rotate(30 120 100)"/><path ${S} d="M120 54V30h44"/>`,
+"Gate valves":body(`<path ${N} d="M108 68h24v60h-24z"/>`+wheel),
+"Globe valves":pipe+bow+`<circle ${N} cx="120" cy="100" r="18"/>`+wheel,
+"Check valves":body(`<path ${S} d="M96 80l40 40M96 80v44"/><path fill="#F2631D" d="M140 90l24 10-24 10z"/>`),
+"Plug and diaphragm valves":body(`<path ${N} d="M104 78h32l-8 46h-16z"/><path ${S} d="M120 78V48H80"/>`),
+"Globe control valves":pipe+bow+dia,
+"Three-way control valves":pipe+bow+`<path ${C} d="M96 160L120 100L144 160Z"/>`+dia,
+"Severe service control valves":pipe+bow+`<path stroke="#F2631D" stroke-width="4" d="M108 88v24M120 84v32M132 88v24"/>`+dia,
+"Choke valves":pipe+`<path ${C} d="M64 76h68v60H92v-12H64z"/>`+wheel,
+"Spring-loaded relief valves":`<path ${N} d="M40 132h60v28H40zM140 92h60v28h-60z"/><path ${C} d="M96 92h48v68H96z"/><path ${S} d="M106 90l28-12-28-12 28-12-28-12 28-12M120 18V6"/>`,
+"Pilot-operated relief valves":`<path ${N} d="M40 132h60v28H40zM140 92h60v28h-60z"/><path ${C} d="M96 76h48v84H96z"/><path ${N} d="M104 34h32v34h-32z"/><path ${S} d="M104 50H76v82"/>`,
+"Desuperheaters":pipe+`<path ${C} d="M64 82h112v36H64z"/><path ${S} d="M120 82V30H80"/><path stroke="#fff" stroke-width="4" d="M120 86l24 24M120 86v28"/>`,
+"Turbine bypass valves":pipe+bow+dia+`<path ${S} d="M160 92V60h40"/>`,
+"Pneumatic actuators":`<path ${C} d="M50 60h140v60H50z"/><path ${N} d="M38 54h14v72H38zM188 54h14v72h-14zM106 120h28v30h-28z"/><path ${S} d="M80 60V36M160 60V36"/>`,
+"Electric actuators":`<path ${C} d="M70 45h90v80H70z"/><path ${N} d="M160 62h34v46h-34zM104 125h32v28h-32z"/><circle cx="115" cy="85" r="22" fill="#fff"/><path ${S} d="M70 85H38M38 60v50"/>`,
+"Hydraulic actuators":`<path ${C} d="M92 20h56v100H92z"/><path ${N} d="M82 14h76v14H82zM82 114h76v14H82zM112 128h16v32h-16z"/><path ${S} d="M92 40H60v80h32"/>`,
+"Positioners and limit switches":`<path ${C} d="M62 42h116v96H62z"/><circle cx="96" cy="80" r="22" fill="#fff"/><circle cx="144" cy="80" r="22" fill="#fff"/><path ${S} d="M96 80l12-12M144 80l-8-14"/><path ${N} d="M90 138h60v18H90z"/>`
+};
+
+// Industrial valve & actuator photos: [imageUrl, generic label, source link label, sourcePageUrl]
+const PH = {
+  "Ball valves": [
+    "https://www.valmet.com/contentassets/b650c12bc31c477ba569335ab073d6cf/neles-6d-valve-n1.jpg?format=webp&width=1290&quality=70",
+    "Soft-seated trunnion ball valve",
+    "Image source",
+    "https://www.valmet.com/flowcontrol/valves/ball-valves/neles-ball-valves/neles-soft-seated-trunnion-ball-valve-series-6D/"
+  ],
+  "Butterfly valves": [
+    "https://www.valmet.com/globalassets/flow-control/insights/blogs/2025/neles-neldisc-triple-eccentric-butterfly-valve-hero.jpg?format=webp&width=1290&quality=70",
+    "Triple-eccentric butterfly valve",
+    "Image source",
+    "https://www.valmet.com/insights/blogs/flow-control/2025/neles-neldisc-triple-eccentric-butterfly-valves-solution-for-control-and-shut-off-applications/"
+  ],
+  "Gate valves": [
+    "https://trilliumflow.com/wp-content/uploads/2021/06/red-point-gate-valve-psb-dn50-1500lbs.jpg",
+    "Pressure seal bonnet gate valve (DN50 1500 lb)",
+    "Image source",
+    "https://www.trilliumflow.com/product/pressure-seal-bonnet-gate-valves/"
+  ],
+  "Globe valves": [
+    "https://www.valmet.com/contentassets/9a4ab002a37541d395d6abc379924ee4/neles-globe-valve-gu.jpg?format=webp&width=1290&quality=70",
+    "Top-guided globe valve",
+    "Image source",
+    "https://www.valmet.com/flowcontrol/valves/globe-valves/neles-top-guided-globe-valve-series-gu/"
+  ],
+  "Check valves": [
+    "https://www.trilliumflow.com/wp-content/uploads/2019/10/ATWOODMORRILL-FREE_FLOW_Reverse_Current_Valve-1.png",
+    "Free-flow check valve",
+    "Image source",
+    "https://www.trilliumflow.com/products/valves/check-valves/"
+  ],
+  "Plug and diaphragm valves": [
+    "https://www.valmet.com/contentassets/a8ff9ee89dc4402cb54b3a0a200f741d/flowrox-heavy-duty-pinch-valves-2.jpg?format=webp&width=1290&quality=70",
+    "Heavy-duty pinch valve (slurry service)",
+    "Image source",
+    "https://www.valmet.com/flowcontrol/valves/pinch-valves/flowrox-heavy-duty-pinch-valves/"
+  ],
+  "Globe control valves": [
+    "https://www.valmet.com/contentassets/a422fb33852a4ebeb3886a063004f5c9/neles-gb-globe-ndx.jpg?format=webp&width=1290&quality=70",
+    "Cage-guided globe valve",
+    "Image source",
+    "https://www.valmet.com/flowcontrol/valves/globe-valves/neles-cage-guided-globe-valve-series-gb/"
+  ],
+  "Three-way control valves": [
+    "https://www.valmet.com/contentassets/1ee6e0b5dda74040bc976126bd292292/neles-globe-valve-series-gw.jpg?format=webp&width=1290&quality=70",
+    "Three-way globe valve",
+    "Image source",
+    "https://www.valmet.com/flowcontrol/valves/globe-valves/neles-3-way-globe-valve-series-gw/"
+  ],
+  "Severe service control valves": [
+    "https://www.valmet.com/contentassets/32be2d06e0de4f5cb937fb3b019ca15b/neles-ball-valve-q-trim-.jpg?width=900&height=350&quality=80",
+    "Noise-attenuating control valve",
+    "Image source",
+    "https://www.valmet.com/insights/blogs/flow-control/2021/q-trim-technology/"
+  ],
+  "Choke valves": [
+    "https://www.trilliumflow.com/wp-content/uploads/2019/11/BV993.12.png",
+    "Industrial choke valve assembly",
+    "Image source",
+    "https://www.trilliumflow.com/products/valves/choke-valves/"
+  ],
+  "Spring-loaded relief valves": [
+    "https://trilliumflow.com/wp-content/uploads/2019/10/Sarasin_Starflow_-P-Series_Pressure_-Relief_Valve_4.png",
+    "Spring-loaded pressure relief valve",
+    "Image source",
+    "https://www.trilliumflow.com/product/sarasin-rsbd-starflow-p-series-pressure-relief-valve/"
+  ],
+  "Pilot-operated relief valves": [
+    "https://trilliumflow.com/wp-content/uploads/2020/06/Sarasin_78_Series_Pilot_Operated_Pressure_Relief_Valve_7.png",
+    "Pilot-operated pressure relief valve",
+    "Image source",
+    "https://www.trilliumflow.com/product/sarasin-rsbd-78-series-pilot-operated-pressure-relief-valve/"
+  ],
+  "Desuperheaters": [
+    "https://www.trilliumflow.com/wp-content/uploads/2022/11/BV985-Desuperheater-2.182.jpg",
+    "Desuperheater",
+    "Image source",
+    "https://www.trilliumflow.com/products/valves/desuperheaters-and-turbine-bypass/"
+  ],
+  "Turbine bypass valves": [
+    "https://www.trilliumflow.com/wp-content/uploads/2019/11/BLAKEBOROUGH-BV994995-Turbine-Bypass-Valve-1.png",
+    "Turbine bypass valve",
+    "Image source",
+    "https://www.trilliumflow.com/brands/blakeborough/"
+  ],
+  "Pneumatic actuators": [
+    "https://www.valmet.com/contentassets/3b9701b563154aff9e9af72570466c9c/neles-b1-series-actuators.jpg?format=webp&width=1290&quality=70",
+    "Pneumatic cylinder actuator",
+    "Image source",
+    "https://www.valmet.com/flowcontrol/valve-automation/actuators/pneumatic-actuators/neles-pneumatic-cylinder-actuators-series-b1/"
+  ],
+  "Electric actuators": [
+    "https://www.auma.com/com/images/products/drehantriebe/37881/image-thumb__37881__product_details_header_image/sa.3c988321.png",
+    "Multi-turn electric actuator",
+    "Image source",
+    "https://www.auma.com/en_001/products/sa-p35477"
+  ],
+  "Hydraulic actuators": [
+    "https://inbal.co.za/wp-content/uploads/2019/02/INBAL-SA-Electro-Hydraulic-Actuator.jpg",
+    "Electro-hydraulic actuator assembly",
+    "Image source",
+    "https://inbal.co.za/products/brands/rotork/electro-hydraulic/"
+  ],
+  "Positioners and limit switches": [
+    "https://www.valmet.com/globalassets/flow-control/product-images/valve-controllers/neles-ndx-main_210423-061.jpg?format=webp&width=1290&quality=70",
+    "Intelligent valve controller",
+    "Image source",
+    "https://www.valmet.com/flowcontrol/valve-automation/valve-controllers/neles-ndx-next-generation-valve-controller/"
+  ]
+};
+
+const GAL = [
+  [
+    "https://www.trilliumflow.com/wp-content/uploads/2022/11/BV500-1.47.jpg",
+    "Control valve",
+    "Image source",
+    "https://www.trilliumflow.com/products/"
+  ],
+  [
+    "https://www.valmet.com/globalassets/flow-control/product-images/actuators/pneumatic-actuators/neles-pneumatic-scotch-yoke-actuator-series-n1.jpg?format=webp&width=1290&quality=70",
+    "Scotch yoke actuator",
+    "Image source",
+    "https://www.valmet.com/flowcontrol/valve-automation/actuators/pneumatic-actuators/neles-heavy-duty-scotch-yoke-actuator-series-n1/"
+  ],
+  [
+    "https://www.trilliumflow.com/wp-content/uploads/2019/11/ATWOODMORRILL-Forged_Parallel_Slide_Valves-1.png",
+    "Parallel slide gate valve",
+    "Image source",
+    "https://www.trilliumflow.com/products/valves/gate-valves/"
+  ]
+];
+
+const $ = id => document.getElementById(id);
+let cat = "All";
+const picked = new Set();
+
+function makeFigure(photo, fallbackKey, title) {
+  const [url, label, srcName, srcUrl] = photo;
+  const fallback = fallbackKey && ART[fallbackKey]
+    ? `<svg class="pic" viewBox="0 0 240 170" role="img" aria-label="${title} illustration">${ART[fallbackKey]}</svg>`
+    : `<div class="pic" style="display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--m)">Image unavailable</div>`;
+  return `<figure>
+    <div class="frame" data-zoom data-url="${url}" data-title="${title}" data-label="${label}" data-srcname="${srcName}" data-srcurl="${srcUrl}">
+      <img src="${url}" alt="${label}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('off')">
+      ${fallback}
+    </div>
+    <figcaption>${label} | <a href="${srcUrl}" target="_blank" rel="noopener">${srcName}</a></figcaption>
+  </figure>`;
+}
+
+function draw() {
+  const q = $('q').value.trim().toLowerCase();
+  const r = P.filter(p => (cat === "All" || p[0] === cat) && p.join(' ').toLowerCase().includes(q));
+  $('list').innerHTML = r.map(p => {
+    const isPicked = picked.has(p[1]);
+    return `<div class="card">
+      ${makeFigure(PH[p[1]], p[1], p[1])}
+      <span class="tag">${p[0]}</span>
+      <h3>${p[1]}</h3>
+      <p>${p[2]}</p>
+      <button type="button" class="b g${isPicked ? ' picked' : ''}" data-p="${p[1]}">${isPicked ? 'Added' : 'Add to quote'}</button>
+    </div>`;
+  }).join('') || '<p>No match. Describe what you need in the quotation form.</p>';
+}
+
+// Category tabs
+['All', ...new Set(P.map(p => p[0]))].forEach(c => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = c;
+  b.setAttribute('aria-pressed', c === cat);
+  b.onclick = () => {
+    cat = c;
+    [...$('tabs').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    draw();
+  };
+  $('tabs').append(b);
+});
+
+$('q').oninput = draw;
+
+// Toggle Add/Remove items in quote textarea without erasing custom notes
+$('list').onclick = e => {
+  const name = e.target.dataset.p;
+  if (!name) return;
+  const lines = $('sel').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (picked.has(name)) {
+    picked.delete(name);
+    $('sel').value = lines.filter(l => l !== name).join('\n');
+  } else {
+    picked.add(name);
+    if (!lines.includes(name)) lines.push(name);
+    $('sel').value = lines.join('\n');
+  }
+  $('n').textContent = picked.size;
+  draw();
+};
+
+// Lightbox preview
+const lb = $('lb');
+document.addEventListener('click', e => {
+  const trigger = e.target.closest('[data-zoom]');
+  if (!trigger || trigger.closest('figure.off')) return;
+  $('lb-title').textContent = trigger.dataset.title;
+  $('lb-img').src = trigger.dataset.url;
+  $('lb-img').alt = trigger.dataset.label;
+  $('lb-cap').innerHTML = `${trigger.dataset.label} - Image source: <a href="${trigger.dataset.srcurl}" target="_blank" rel="noopener">${trigger.dataset.srcname}</a>`;
+  lb.showModal();
+});
+$('lb-close').onclick = () => lb.close();
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+// Industries & Gallery
+$('ind').innerHTML = [
+  'Oil and gas', 'Power generation', 'Water and wastewater', 'Desalination',
+  'Chemicals and fertiliser', 'Mining', 'Food and beverage', 'Pulp and paper'
+].map(i => `<div class="card"><h3>${i}</h3></div>`).join('');
+
+$('gal').innerHTML = GAL.map(g => `<div class="gal-card">${makeFigure(g, null, g[1])}<h3>${g[1]}</h3></div>`).join('');
+
+// Quotation form + copy button
+$('f').onsubmit = e => {
+  e.preventDefault();
+  const t = [...new FormData(e.target)].filter(x => x[1]).map(x => `${x[0]}: ${x[1]}`).join('\n');
+  $('txt').value = t;
+  $('out').hidden = false;
+  if (SALES_EMAIL) {
+    $('msg').textContent = 'Opening draft in your email app.';
+    location.href = `mailto:${SALES_EMAIL}?subject=${encodeURIComponent('Quotation request')}&body=${encodeURIComponent(t)}`;
+  } else {
+    $('msg').textContent = 'Not sent yet. Copy this text and send it to FlowTexh.';
+  }
+};
+
+$('copy-btn').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('txt').value);
+    $('copy-btn').textContent = 'Copied';
+    setTimeout(() => $('copy-btn').textContent = 'Copy text', 1800);
+  } catch {
+    $('txt').select();
+    document.execCommand('copy');
+    $('copy-btn').textContent = 'Copied';
+    setTimeout(() => $('copy-btn').textContent = 'Copy text', 1800);
+  }
+};
+
+draw();
+</script>
+</body>
+</html>
