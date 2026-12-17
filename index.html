@@ -68,7 +68,6 @@ figure img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:cont
 .card:hover figure img,.gal-card:hover figure img{transform:scale(1.03)}
 .pic{display:none;width:100%;height:100%;background:var(--s);border-radius:6px}
 figure figcaption{font-size:.72rem;line-height:1.35;color:var(--m)}
-figure figcaption a{text-decoration:underline}
 figure.off .frame{cursor:default;padding:0}
 figure.off img,figure.off figcaption{display:none}
 figure.off .pic{display:block}
@@ -97,8 +96,6 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
 .lb-close{border:1px solid var(--l);background:#fff;color:var(--n);border-radius:6px;padding:4px 12px;font:600 .9rem Inter,sans-serif;cursor:pointer}
 .lb-img-wrap{background:#f8fafc;border:1px solid var(--l);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:12px;max-height:70vh;overflow:hidden}
 #lb-img{max-width:100%;max-height:66vh;object-fit:contain;display:block}
-#lb-cap{margin-top:8px;font-size:.82rem;color:var(--m)}
-#lb-cap a{text-decoration:underline}
 
 :focus-visible{outline:3px solid var(--o);outline-offset:2px}
 @media(max-width:760px){.two,form{grid-template-columns:1fr}header nav{display:none}.banner{aspect-ratio:16/7}}
@@ -194,7 +191,7 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
           alt="Industrial automated valve and heavy-duty actuator assembly"
           referrerpolicy="no-referrer"
           onerror="this.parentElement.classList.add('off')">
-        <div class="cap">Automated valve &amp; actuator assembly - Representative image via <a href="https://www.valmet.com/flowcontrol/valve-automation/actuators/" target="_blank" rel="noopener">Image source</a></div>
+        <div class="cap">Automated valve &amp; actuator assembly - Representative image</div>
         <svg class="scene" viewBox="0 0 560 420" role="img" aria-label="Illustration of a process plant with pipelines and control valves">
           <rect width="560" height="420" fill="#0B1F3A"/>
           <rect x="40" y="80" width="54" height="250" rx="27" fill="#1d3a63"/>
@@ -227,7 +224,7 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
           loading="lazy"
           referrerpolicy="no-referrer"
           onerror="this.parentElement.classList.add('off')">
-        <div class="cap">Control valve line-up - Representative photo via <a href="https://www.valmet.com/flowcontrol/valves/control-valves/" target="_blank" rel="noopener">Image source</a></div>
+        <div class="cap">Control valve line-up - Representative photo</div>
       </div>
       <div class="gal-grid" id="gal"></div>
       <p style="font-size:.8rem;margin-top:10px">Representative industry OEM photography shown for reference, not FlowTexh-manufactured units. Click any photo to inspect larger.</p>
@@ -385,7 +382,6 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
   <div class="lb-img-wrap">
     <img id="lb-img" alt="" referrerpolicy="no-referrer">
   </div>
-  <p id="lb-cap"></p>
 </dialog>
 
 <script>
@@ -437,136 +433,94 @@ const ART={
 "Positioners and limit switches":`<path ${C} d="M62 42h116v96H62z"/><circle cx="96" cy="80" r="22" fill="#fff"/><circle cx="144" cy="80" r="22" fill="#fff"/><path ${S} d="M96 80l12-12M144 80l-8-14"/><path ${N} d="M90 138h60v18H90z"/>`
 };
 
-// Industrial valve & actuator photos: [imageUrl, generic label, source link label, sourcePageUrl]
+// Industrial valve & actuator photos: [imageUrl, generic label]
 const PH = {
   "Ball valves": [
     "https://www.valmet.com/contentassets/b650c12bc31c477ba569335ab073d6cf/neles-6d-valve-n1.jpg?format=webp&width=1290&quality=70",
-    "Soft-seated trunnion ball valve",
-    "Image source",
-    "https://www.valmet.com/flowcontrol/valves/ball-valves/neles-ball-valves/neles-soft-seated-trunnion-ball-valve-series-6D/"
+    "Soft-seated trunnion ball valve"
   ],
   "Butterfly valves": [
     "https://www.valmet.com/globalassets/flow-control/insights/blogs/2025/neles-neldisc-triple-eccentric-butterfly-valve-hero.jpg?format=webp&width=1290&quality=70",
-    "Triple-eccentric butterfly valve",
-    "Image source",
-    "https://www.valmet.com/insights/blogs/flow-control/2025/neles-neldisc-triple-eccentric-butterfly-valves-solution-for-control-and-shut-off-applications/"
+    "Triple-eccentric butterfly valve"
   ],
   "Gate valves": [
     "https://trilliumflow.com/wp-content/uploads/2021/06/red-point-gate-valve-psb-dn50-1500lbs.jpg",
-    "Pressure seal bonnet gate valve (DN50 1500 lb)",
-    "Image source",
-    "https://www.trilliumflow.com/product/pressure-seal-bonnet-gate-valves/"
+    "Pressure seal bonnet gate valve (DN50 1500 lb)"
   ],
   "Globe valves": [
     "https://www.valmet.com/contentassets/9a4ab002a37541d395d6abc379924ee4/neles-globe-valve-gu.jpg?format=webp&width=1290&quality=70",
-    "Top-guided globe valve",
-    "Image source",
-    "https://www.valmet.com/flowcontrol/valves/globe-valves/neles-top-guided-globe-valve-series-gu/"
+    "Top-guided globe valve"
   ],
   "Check valves": [
     "https://www.trilliumflow.com/wp-content/uploads/2019/10/ATWOODMORRILL-FREE_FLOW_Reverse_Current_Valve-1.png",
-    "Free-flow check valve",
-    "Image source",
-    "https://www.trilliumflow.com/products/valves/check-valves/"
+    "Free-flow check valve"
   ],
   "Plug and diaphragm valves": [
     "https://www.valmet.com/contentassets/a8ff9ee89dc4402cb54b3a0a200f741d/flowrox-heavy-duty-pinch-valves-2.jpg?format=webp&width=1290&quality=70",
-    "Heavy-duty pinch valve (slurry service)",
-    "Image source",
-    "https://www.valmet.com/flowcontrol/valves/pinch-valves/flowrox-heavy-duty-pinch-valves/"
+    "Heavy-duty pinch valve (slurry service)"
   ],
   "Globe control valves": [
     "https://www.valmet.com/contentassets/a422fb33852a4ebeb3886a063004f5c9/neles-gb-globe-ndx.jpg?format=webp&width=1290&quality=70",
-    "Cage-guided globe valve",
-    "Image source",
-    "https://www.valmet.com/flowcontrol/valves/globe-valves/neles-cage-guided-globe-valve-series-gb/"
+    "Cage-guided globe valve"
   ],
   "Three-way control valves": [
     "https://www.valmet.com/contentassets/1ee6e0b5dda74040bc976126bd292292/neles-globe-valve-series-gw.jpg?format=webp&width=1290&quality=70",
-    "Three-way globe valve",
-    "Image source",
-    "https://www.valmet.com/flowcontrol/valves/globe-valves/neles-3-way-globe-valve-series-gw/"
+    "Three-way globe valve"
   ],
   "Severe service control valves": [
     "https://www.valmet.com/contentassets/32be2d06e0de4f5cb937fb3b019ca15b/neles-ball-valve-q-trim-.jpg?width=900&height=350&quality=80",
-    "Noise-attenuating control valve",
-    "Image source",
-    "https://www.valmet.com/insights/blogs/flow-control/2021/q-trim-technology/"
+    "Noise-attenuating control valve"
   ],
   "Choke valves": [
     "https://www.trilliumflow.com/wp-content/uploads/2019/11/BV993.12.png",
-    "Industrial choke valve assembly",
-    "Image source",
-    "https://www.trilliumflow.com/products/valves/choke-valves/"
+    "Industrial choke valve assembly"
   ],
   "Spring-loaded relief valves": [
     "https://trilliumflow.com/wp-content/uploads/2019/10/Sarasin_Starflow_-P-Series_Pressure_-Relief_Valve_4.png",
-    "Spring-loaded pressure relief valve",
-    "Image source",
-    "https://www.trilliumflow.com/product/sarasin-rsbd-starflow-p-series-pressure-relief-valve/"
+    "Spring-loaded pressure relief valve"
   ],
   "Pilot-operated relief valves": [
     "https://trilliumflow.com/wp-content/uploads/2020/06/Sarasin_78_Series_Pilot_Operated_Pressure_Relief_Valve_7.png",
-    "Pilot-operated pressure relief valve",
-    "Image source",
-    "https://www.trilliumflow.com/product/sarasin-rsbd-78-series-pilot-operated-pressure-relief-valve/"
+    "Pilot-operated pressure relief valve"
   ],
   "Desuperheaters": [
     "https://www.trilliumflow.com/wp-content/uploads/2022/11/BV985-Desuperheater-2.182.jpg",
-    "Desuperheater",
-    "Image source",
-    "https://www.trilliumflow.com/products/valves/desuperheaters-and-turbine-bypass/"
+    "Desuperheater"
   ],
   "Turbine bypass valves": [
     "https://www.trilliumflow.com/wp-content/uploads/2019/11/BLAKEBOROUGH-BV994995-Turbine-Bypass-Valve-1.png",
-    "Turbine bypass valve",
-    "Image source",
-    "https://www.trilliumflow.com/brands/blakeborough/"
+    "Turbine bypass valve"
   ],
   "Pneumatic actuators": [
     "https://www.valmet.com/contentassets/3b9701b563154aff9e9af72570466c9c/neles-b1-series-actuators.jpg?format=webp&width=1290&quality=70",
-    "Pneumatic cylinder actuator",
-    "Image source",
-    "https://www.valmet.com/flowcontrol/valve-automation/actuators/pneumatic-actuators/neles-pneumatic-cylinder-actuators-series-b1/"
+    "Pneumatic cylinder actuator"
   ],
   "Electric actuators": [
     "https://www.auma.com/com/images/products/drehantriebe/37881/image-thumb__37881__product_details_header_image/sa.3c988321.png",
-    "Multi-turn electric actuator",
-    "Image source",
-    "https://www.auma.com/en_001/products/sa-p35477"
+    "Multi-turn electric actuator"
   ],
   "Hydraulic actuators": [
     "https://inbal.co.za/wp-content/uploads/2019/02/INBAL-SA-Electro-Hydraulic-Actuator.jpg",
-    "Electro-hydraulic actuator assembly",
-    "Image source",
-    "https://inbal.co.za/products/brands/rotork/electro-hydraulic/"
+    "Electro-hydraulic actuator assembly"
   ],
   "Positioners and limit switches": [
     "https://www.valmet.com/globalassets/flow-control/product-images/valve-controllers/neles-ndx-main_210423-061.jpg?format=webp&width=1290&quality=70",
-    "Intelligent valve controller",
-    "Image source",
-    "https://www.valmet.com/flowcontrol/valve-automation/valve-controllers/neles-ndx-next-generation-valve-controller/"
+    "Intelligent valve controller"
   ]
 };
 
 const GAL = [
   [
     "https://www.trilliumflow.com/wp-content/uploads/2022/11/BV500-1.47.jpg",
-    "Control valve",
-    "Image source",
-    "https://www.trilliumflow.com/products/"
+    "Control valve"
   ],
   [
     "https://www.valmet.com/globalassets/flow-control/product-images/actuators/pneumatic-actuators/neles-pneumatic-scotch-yoke-actuator-series-n1.jpg?format=webp&width=1290&quality=70",
-    "Scotch yoke actuator",
-    "Image source",
-    "https://www.valmet.com/flowcontrol/valve-automation/actuators/pneumatic-actuators/neles-heavy-duty-scotch-yoke-actuator-series-n1/"
+    "Scotch yoke actuator"
   ],
   [
     "https://www.trilliumflow.com/wp-content/uploads/2019/11/ATWOODMORRILL-Forged_Parallel_Slide_Valves-1.png",
-    "Parallel slide gate valve",
-    "Image source",
-    "https://www.trilliumflow.com/products/valves/gate-valves/"
+    "Parallel slide gate valve"
   ]
 ];
 
@@ -575,16 +529,16 @@ let cat = "All";
 const picked = new Set();
 
 function makeFigure(photo, fallbackKey, title) {
-  const [url, label, srcName, srcUrl] = photo;
+  const [url, label] = photo;
   const fallback = fallbackKey && ART[fallbackKey]
     ? `<svg class="pic" viewBox="0 0 240 170" role="img" aria-label="${title} illustration">${ART[fallbackKey]}</svg>`
     : `<div class="pic" style="display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--m)">Image unavailable</div>`;
   return `<figure>
-    <div class="frame" data-zoom data-url="${url}" data-title="${title}" data-label="${label}" data-srcname="${srcName}" data-srcurl="${srcUrl}">
+    <div class="frame" data-zoom data-url="${url}" data-title="${title}" data-label="${label}">
       <img src="${url}" alt="${label}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('off')">
       ${fallback}
     </div>
-    <figcaption>${label} | <a href="${srcUrl}" target="_blank" rel="noopener">${srcName}</a></figcaption>
+    <figcaption>${label}</figcaption>
   </figure>`;
 }
 
@@ -644,7 +598,6 @@ document.addEventListener('click', e => {
   $('lb-title').textContent = trigger.dataset.title;
   $('lb-img').src = trigger.dataset.url;
   $('lb-img').alt = trigger.dataset.label;
-  $('lb-cap').innerHTML = `${trigger.dataset.label} - Image source: <a href="${trigger.dataset.srcurl}" target="_blank" rel="noopener">${trigger.dataset.srcname}</a>`;
   lb.showModal();
 });
 $('lb-close').onclick = () => lb.close();
