@@ -64,8 +64,8 @@ section{padding:64px 0}
 figure{display:flex;flex-direction:column;gap:6px;margin:0}
 .frame{width:100%;height:195px;border-radius:8px;background:#fff;border:1px solid var(--l);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px;cursor:zoom-in}
 .gal-card .frame{height:210px}
-figure img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:transform .25s ease}
-.card:hover figure img,.gal-card:hover figure img{transform:scale(1.03)}
+figure img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s ease}
+.card:hover figure img{transform:scale(1.03)}
 .pic{display:none;width:100%;height:100%;background:var(--s);border-radius:6px}
 figure figcaption{font-size:.72rem;line-height:1.35;color:var(--m)}
 figure.off .frame{cursor:default;padding:0}
@@ -89,7 +89,7 @@ footer p{color:#c5d1e0}
 footer svg{width:190px;margin-bottom:10px}
 
 /* Lightbox modal */
-dialog#lb{border:0;border-radius:12px;padding:16px;max-width:min(92vw,920px);width:100%;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+dialog#lb{position:fixed;inset:0;margin:auto;border:0;border-radius:12px;padding:16px;max-width:min(92vw,920px);width:100%;height:fit-content;box-shadow:0 24px 80px rgba(0,0,0,.45)}
 dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
 .lb-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
 .lb-head h3{margin:0}
@@ -100,6 +100,14 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
 :focus-visible{outline:3px solid var(--o);outline-offset:2px}
 @media(max-width:760px){.two,form{grid-template-columns:1fr}header nav{display:none}.banner{aspect-ratio:16/7}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.stat{border-left:3px solid var(--c);padding:6px 14px;background:rgba(244,247,250,.75)}
+.stat strong{display:block;font:700 1.35rem Montserrat,system-ui,sans-serif}
+.stat span{font-size:.82rem;color:var(--m)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{background:#fff;border:1px solid var(--l);border-radius:10px;padding:22px}
+.feature .num{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;background:var(--n);color:#fff;font-weight:700;margin-bottom:14px}
+@media(max-width:760px){.stats,.feature-grid{grid-template-columns:1fr}.stats{gap:8px}}
 </style>
 </head>
 <body>
@@ -163,10 +171,10 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
       </svg>
     </a>
     <nav>
-      <a href="#about">About</a>
-      <a href="#products">Products</a>
-      <a href="#industries">Industries</a>
-      <a href="#services">Services</a>
+      <a href="about.html">About</a>
+      <a href="products.html">Products</a>
+      <a href="industries.html">Industries</a>
+      <a href="services.html">Services</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="b" href="#quote">Get a quote (<span id="n">0</span>)</a>
@@ -182,12 +190,17 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
         <p style="margin:18px 0 24px;font-size:1.1rem">Share your process requirements. Our engineers recommend a suitable valve and actuator configuration and prepare your quotation.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <a class="b" href="#quote">Request a quotation</a>
-          <a class="b g" href="#products">View products</a>
+          <a class="b g" href="products.html">View products</a>
+        </div>
+        <div class="stats" aria-label="FlowTexh advantages">
+          <div class="stat"><strong>Fast</strong><span>Technical quotation support</span></div>
+          <div class="stat"><strong>Engineered</strong><span>Application-led selection</span></div>
+          <div class="stat"><strong>Complete</strong><span>Valve, actuator and accessories</span></div>
         </div>
       </div>
       <div class="hero-media">
         <img
-          src="https://www.valmet.com/contentassets/ee895ad19ceb4f498a2414228d890732/fc-neles-n1-valmet_3n9a5323-meta-1200x630.jpg"
+          src="banner/hero-valve.jpg"
           alt="Industrial automated valve and heavy-duty actuator assembly"
           referrerpolicy="no-referrer"
           onerror="this.parentElement.classList.add('off')">
@@ -219,7 +232,7 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
     <div class="w">
       <div class="banner">
         <img
-          src="https://www.valmet.com/contentassets/c55d71e06dce42e2abcb4b6eea308bf1/valmet-control-valves-hero-image-1800x600px-150dpi.jpg?format=webp&width=1290&quality=70"
+          src="banner/banner-control-valves.jpg"
           alt="Control valves lined up in industrial piping"
           loading="lazy"
           referrerpolicy="no-referrer"
@@ -228,6 +241,46 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
       </div>
       <div class="gal-grid" id="gal"></div>
       <p style="font-size:.8rem;margin-top:10px">Representative industry OEM photography shown for reference, not FlowTexh-manufactured units. Click any photo to inspect larger.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="home-solutions">
+    <div class="w">
+      <h2>One source for flow-control equipment</h2>
+      <p style="max-width:75ch;margin-bottom:28px">From isolation and control valves to actuators and accessories, FlowTexh helps teams specify the right package for reliable operation.</p>
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="num">01</span>
+          <h3>Application review</h3>
+          <p>Media, pressure, temperature and line conditions are reviewed before we recommend equipment.</p>
+        </article>
+        <article class="feature">
+          <span class="num">02</span>
+          <h3>Engineered packages</h3>
+          <p>Valve, actuator, fail action, positioner and accessory choices matched to the process duty.</p>
+        </article>
+        <article class="feature">
+          <span class="num">03</span>
+          <h3>Clear quotation support</h3>
+          <p>Receive a practical technical and commercial request with every supplied requirement documented.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="home-industry">
+    <div class="w">
+      <h2>Built for demanding industries</h2>
+      <p style="max-width:75ch;margin-bottom:22px">We support projects across process, utility and infrastructure applications.</p>
+      <div class="tabs" aria-label="Featured industries">
+        <button type="button" aria-pressed="true">Oil &amp; Gas</button>
+        <button type="button">Power</button>
+        <button type="button">Water</button>
+        <button type="button">Chemicals</button>
+        <button type="button">Mining</button>
+        <button type="button">Manufacturing</button>
+      </div>
+      <a class="b g" href="industries.html">Explore industries</a>
     </div>
   </section>
 
@@ -387,6 +440,31 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
 <script>
 const SALES_EMAIL = ""; // UPDATE: your sales email
 
+const view = new URLSearchParams(location.search).get("view");
+if (view && ["about", "products", "industries", "services"].includes(view)) {
+  document.querySelectorAll("main > section").forEach(section => {
+    section.hidden = section.id !== view;
+  });
+
+  const pageNames = {
+    about: "About",
+    products: "Products",
+    industries: "Industries",
+    services: "Services"
+  };
+  document.title = `${pageNames[view]} | FlowTexh`;
+
+  document.querySelectorAll("header nav a").forEach(link => {
+    if (link.getAttribute("href") === `${view}.html`) {
+      link.setAttribute("aria-current", "page");
+    }
+  });
+} else {
+  document.querySelectorAll("#about, #products, #industries, #services").forEach(section => {
+    section.hidden = true;
+  });
+}
+
 const P = `Isolation|Ball valves|Quarter-turn on/off service; floating or trunnion mounted.
 Isolation|Butterfly valves|Compact quarter-turn valves; lined, high-performance or triple offset.
 Isolation|Gate valves|Full-open or full-closed isolation with low pressure drop.
@@ -436,91 +514,94 @@ const ART={
 // Industrial valve & actuator photos: [imageUrl, generic label]
 const PH = {
   "Ball valves": [
-    "https://www.valmet.com/contentassets/b650c12bc31c477ba569335ab073d6cf/neles-6d-valve-n1.jpg?format=webp&width=1290&quality=70",
+    "product image/ball-valves.jpg",
     "Soft-seated trunnion ball valve"
   ],
   "Butterfly valves": [
-    "https://www.valmet.com/globalassets/flow-control/insights/blogs/2025/neles-neldisc-triple-eccentric-butterfly-valve-hero.jpg?format=webp&width=1290&quality=70",
+    "product image/butterfly-valves.jpg",
     "Triple-eccentric butterfly valve"
   ],
   "Gate valves": [
-    "https://trilliumflow.com/wp-content/uploads/2021/06/red-point-gate-valve-psb-dn50-1500lbs.jpg",
+    "product image/gate-valves.jpg",
     "Pressure seal bonnet gate valve (DN50 1500 lb)"
   ],
   "Globe valves": [
-    "https://www.valmet.com/contentassets/9a4ab002a37541d395d6abc379924ee4/neles-globe-valve-gu.jpg?format=webp&width=1290&quality=70",
+    "product image/globe-valves.jpg",
     "Top-guided globe valve"
   ],
   "Check valves": [
-    "https://www.trilliumflow.com/wp-content/uploads/2019/10/ATWOODMORRILL-FREE_FLOW_Reverse_Current_Valve-1.png",
+    "product image/check-valves.png",
     "Free-flow check valve"
   ],
   "Plug and diaphragm valves": [
-    "https://www.valmet.com/contentassets/a8ff9ee89dc4402cb54b3a0a200f741d/flowrox-heavy-duty-pinch-valves-2.jpg?format=webp&width=1290&quality=70",
+    "product image/plug-and-diaphragm-valves.jpg",
     "Heavy-duty pinch valve (slurry service)"
   ],
   "Globe control valves": [
-    "https://www.valmet.com/contentassets/a422fb33852a4ebeb3886a063004f5c9/neles-gb-globe-ndx.jpg?format=webp&width=1290&quality=70",
+    "product image/globe-control-valves.jpg",
     "Cage-guided globe valve"
   ],
   "Three-way control valves": [
-    "https://www.valmet.com/contentassets/1ee6e0b5dda74040bc976126bd292292/neles-globe-valve-series-gw.jpg?format=webp&width=1290&quality=70",
+    "product image/three-way-control-valves.jpg",
     "Three-way globe valve"
   ],
   "Severe service control valves": [
-    "https://www.valmet.com/contentassets/32be2d06e0de4f5cb937fb3b019ca15b/neles-ball-valve-q-trim-.jpg?width=900&height=350&quality=80",
+    "product image/severe-service-control-valves.jpg",
     "Noise-attenuating control valve"
   ],
   "Choke valves": [
-    "https://www.trilliumflow.com/wp-content/uploads/2019/11/BV993.12.png",
+    "product image/choke-valves.png",
     "Industrial choke valve assembly"
   ],
   "Spring-loaded relief valves": [
-    "https://trilliumflow.com/wp-content/uploads/2019/10/Sarasin_Starflow_-P-Series_Pressure_-Relief_Valve_4.png",
+    "product image/spring-loaded-relief-valves.png",
     "Spring-loaded pressure relief valve"
   ],
   "Pilot-operated relief valves": [
-    "https://trilliumflow.com/wp-content/uploads/2020/06/Sarasin_78_Series_Pilot_Operated_Pressure_Relief_Valve_7.png",
+    "product image/pilot-operated-relief-valves.png",
     "Pilot-operated pressure relief valve"
   ],
   "Desuperheaters": [
-    "https://www.trilliumflow.com/wp-content/uploads/2022/11/BV985-Desuperheater-2.182.jpg",
+    "product image/desuperheaters.jpg",
     "Desuperheater"
   ],
   "Turbine bypass valves": [
-    "https://www.trilliumflow.com/wp-content/uploads/2019/11/BLAKEBOROUGH-BV994995-Turbine-Bypass-Valve-1.png",
+    "product image/turbine-bypass-valves.png",
     "Turbine bypass valve"
   ],
   "Pneumatic actuators": [
-    "https://www.valmet.com/contentassets/3b9701b563154aff9e9af72570466c9c/neles-b1-series-actuators.jpg?format=webp&width=1290&quality=70",
+    "product image/pneumatic-actuators.jpg",
     "Pneumatic cylinder actuator"
   ],
   "Electric actuators": [
-    "https://www.auma.com/com/images/products/drehantriebe/37881/image-thumb__37881__product_details_header_image/sa.3c988321.png",
+    "product image/electric-actuators.png",
     "Multi-turn electric actuator"
   ],
   "Hydraulic actuators": [
-    "https://inbal.co.za/wp-content/uploads/2019/02/INBAL-SA-Electro-Hydraulic-Actuator.jpg",
+    "product image/hydraulic-actuators.jpg",
     "Electro-hydraulic actuator assembly"
   ],
   "Positioners and limit switches": [
-    "https://www.valmet.com/globalassets/flow-control/product-images/valve-controllers/neles-ndx-main_210423-061.jpg?format=webp&width=1290&quality=70",
+    "product image/positioners-and-limit-switches.jpg",
     "Intelligent valve controller"
   ]
 };
 
 const GAL = [
   [
-    "https://www.trilliumflow.com/wp-content/uploads/2022/11/BV500-1.47.jpg",
-    "Control valve"
+    "product image/gallery-control-valve.jpg",
+    "Control valve",
+    "Globe control valves"
   ],
   [
-    "https://www.valmet.com/globalassets/flow-control/product-images/actuators/pneumatic-actuators/neles-pneumatic-scotch-yoke-actuator-series-n1.jpg?format=webp&width=1290&quality=70",
-    "Scotch yoke actuator"
+    "product image/gallery-actuator.jpg",
+    "Scotch yoke actuator",
+    "Pneumatic actuators"
   ],
   [
-    "https://www.trilliumflow.com/wp-content/uploads/2019/11/ATWOODMORRILL-Forged_Parallel_Slide_Valves-1.png",
-    "Parallel slide gate valve"
+    "product image/gallery-gate-valve.png",
+    "Parallel slide gate valve",
+    "Gate valves"
   ]
 ];
 
@@ -532,7 +613,7 @@ function makeFigure(photo, fallbackKey, title) {
   const [url, label] = photo;
   const fallback = fallbackKey && ART[fallbackKey]
     ? `<svg class="pic" viewBox="0 0 240 170" role="img" aria-label="${title} illustration">${ART[fallbackKey]}</svg>`
-    : `<div class="pic" style="display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--m)">Image unavailable</div>`;
+    : '';
   return `<figure>
     <div class="frame" data-zoom data-url="${url}" data-title="${title}" data-label="${label}">
       <img src="${url}" alt="${label}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('off')">
@@ -609,7 +690,7 @@ $('ind').innerHTML = [
   'Chemicals and fertiliser', 'Mining', 'Food and beverage', 'Pulp and paper'
 ].map(i => `<div class="card"><h3>${i}</h3></div>`).join('');
 
-$('gal').innerHTML = GAL.map(g => `<div class="gal-card">${makeFigure(g, null, g[1])}<h3>${g[1]}</h3></div>`).join('');
+$('gal').innerHTML = GAL.map(g => `<div class="gal-card">${makeFigure(g, g[2], g[1])}<h3>${g[1]}</h3></div>`).join('');
 
 // Quotation form + copy button
 $('f').onsubmit = e => {
