@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Log in | FlowTexh</title>
+  <meta name="description" content="Log in to your FlowTexh business account.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root{--n:#0B1F3A;--c:#009CF9;--o:#F2631D;--s:#F4F7FA;--l:#DCE4EE;--m:#4A5A70}
+    *{box-sizing:border-box;margin:0}
+    body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--n);background:#fff}
+    h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.2}
+    h1{font-size:clamp(2rem,5vw,3rem)}
+    h2{font-size:1.8rem;margin-bottom:12px}
+    p{color:var(--m)}
+    a{color:inherit;text-decoration:none}
+    header{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--l);z-index:10}
+    .w{max-width:1160px;margin:auto;padding:0 20px}
+    header .w{display:flex;align-items:center;gap:20px;min-height:70px;flex-wrap:wrap}
+    .brand{margin-right:auto}
+    .brand-logo{display:block;width:170px;height:50px;object-fit:contain}.menu-toggle{display:none}
+    nav{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem;font-weight:600}
+    nav a:hover,nav a[aria-current=page]{color:var(--c)}
+    .b{display:inline-flex;align-items:center;justify-content:center;background:var(--c);color:var(--n);border:1px solid var(--c);border-radius:6px;padding:10px 18px;font:600 .95rem Inter,system-ui,sans-serif;cursor:pointer}
+    section{padding:56px 0}
+    .intro{background:var(--n);color:#fff;padding:56px 0}
+    .intro p{max-width:70ch;margin-top:14px;color:#d5deea}
+    .login-wrap{max-width:560px}
+    .login-card{border:1px solid var(--l);border-radius:12px;padding:clamp(20px,4vw,36px);box-shadow:0 12px 34px rgba(11,31,58,.08)}
+    .login-card>p{margin-bottom:24px}
+    form{display:grid;gap:16px}
+    label{display:grid;gap:6px;font-size:.9rem;font-weight:600}
+    input{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--l);border-radius:6px;color:var(--n);background:#fff}
+    input:focus{outline:3px solid rgba(0,156,249,.25);border-color:var(--c)}
+    .signup-link{margin-top:20px}
+    .notice{font-size:.88rem;margin-top:20px;padding:12px 14px;background:var(--s);border-left:3px solid var(--c);border-radius:4px}
+    #form-status{font-weight:600}
+    footer{background:var(--n);color:#fff;padding:34px 0}
+    footer p{color:#c5d1e0}
+    .footer-logo{display:block;width:170px;height:50px;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:10px}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:24px;align-items:start}
+    .footer-grid h3{margin-bottom:8px}
+    footer a{color:#fff;text-decoration:underline}
+    :focus-visible{outline:3px solid var(--o);outline-offset:2px}
+    @media(max-width:760px){header nav{display:none}.footer-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.intro{padding:44px 0}}
+    @media(max-width:760px){header .w{gap:10px;padding-top:8px;padding-bottom:8px}.menu-toggle{display:inline-grid;order:1;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--l);border-radius:6px;background:#fff;color:var(--n);cursor:pointer}.menu-toggle svg{width:20px;height:20px}.menu-close{display:none}header .w.nav-open .menu-lines{display:none}header .w.nav-open .menu-close{display:block}header nav{display:none;order:4;flex:0 0 100%;width:100%;flex-direction:column;align-items:stretch;gap:0;white-space:normal;overflow:visible;padding:6px 0 0;border-top:1px solid var(--l)}header .w.nav-open nav{display:flex}header nav a{display:flex;align-items:center;min-height:44px;padding:8px 6px;border-bottom:1px solid var(--l)}header nav a:last-child{border-bottom:0}.brand-logo{width:124px;height:42px}header .w>.b{order:2;margin-left:0;padding:8px 10px}}
+    @media(max-width:380px){header .w{gap:8px}.brand-logo{width:112px;height:40px}.menu-toggle{width:42px;height:42px}header .w>.b{padding:7px 8px;font-size:.9rem}}
+  </style>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="w">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.svg" alt="FlowTexh"></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-lines" d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path class="menu-close" d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+      <nav id="primary-nav" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="industries.html">Industries</a>
+        <a href="services.html">Services</a>
+        <a href="login.html" aria-current="page">Log in</a>
+        <a href="signup.html">Sign up</a>
+        <a href="mailto:sales@flowtexh.com">Contact</a>
+      </nav>
+      <a class="b" href="index.html#quote">Get a quote</a>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="w">
+        <h1>Welcome back</h1>
+        <p>Log in with your company email and password to access your FlowTexh account.</p>
+      </div>
+    </section>
+    <section>
+      <div class="w login-wrap">
+        <div class="login-card">
+          <h2>Log in to your account</h2>
+          <p>Enter the email address and password associated with your account.</p>
+          <form id="login-form">
+            <label>
+              Email ID
+              <input name="email" type="email" autocomplete="username" required>
+            </label>
+            <label>
+              Password
+              <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="b" type="submit">Log in</button>
+            <p id="form-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="notice">Authentication is not connected yet. Submitting will not sign you in, send, or store your credentials.</p>
+          <p class="signup-link">New to FlowTexh? <a href="signup.html" style="color:var(--n);text-decoration:underline;font-weight:600">Create an account</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="w">
+      <div class="footer-grid">
+        <div><img class="footer-logo" src="logo.svg" alt="FlowTexh"><p>Control valves and actuators, selected with engineering support.</p></div>
+        <div><h3>Contact sales</h3><p><a href="mailto:sales@flowtexh.com">sales@flowtexh.com</a></p></div>
+        <div><h3>Address</h3><p>Near Union Bank, Mustafa Colony, BB Road, Shahapur, Karnataka</p></div>
+      </div>
+      <p style="margin-top:24px">&copy; 2026 FlowTexh</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', event => {
+      event.preventDefault();
+      document.getElementById('form-status').textContent =
+        'Sign-in service is not configured. Nothing was sent or saved.';
+    });
+  </script>
+</body>
+</html>

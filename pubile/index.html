@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FlowTexh | Control Valves and Actuators</title>
-<meta name="description" content="FlowTexh supplies industrial valves and actuators, with engineering selection support and fast quotations.">
+<meta name="description" content="FlowTexh supplies engineered control valves, isolation valves, pressure relief valves and actuators for demanding industrial applications.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<script src="site.js" defer></script>
 <style>
 :root{--n:#0B1F3A;--c:#009CF9;--o:#F2631D;--s:#F4F7FA;--l:#DCE4EE;--m:#4A5A70}
 *{box-sizing:border-box;margin:0}
@@ -22,6 +23,10 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:bl
 .w{max-width:1160px;margin:auto;padding:0 20px}
 header .w{display:flex;align-items:center;gap:20px;min-height:70px;flex-wrap:wrap}
 .br{display:flex;align-items:center;gap:8px;margin-right:auto}
+.br{font-size:0}
+.br svg{display:none}
+.brand-logo{display:block;width:170px;height:50px;object-fit:contain}
+.menu-toggle{display:none}
 .mk{width:52px}.wm{width:130px}
 nav{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem;font-weight:600}
 nav a:hover{color:var(--c)}
@@ -84,9 +89,14 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 
 details{border-bottom:1px solid var(--l);padding:14px 0}
 summary{cursor:pointer;font-weight:600}
-footer{background:var(--n);color:#fff;padding:44px 0}
+footer{background:var(--n);color:#fff;padding:34px 0}
 footer p{color:#c5d1e0}
-footer svg{width:190px;margin-bottom:10px}
+footer>div.w>svg{display:none}
+.footer-logo{display:block;width:170px;height:50px;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:10px}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:24px;align-items:start}
+.footer-grid h3{color:#fff;margin-bottom:8px}
+footer a{color:#fff;text-decoration:underline}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr}}
 
 /* Lightbox modal */
 dialog#lb{position:fixed;inset:0;margin:auto;border:0;border-radius:12px;padding:16px;max-width:min(92vw,920px);width:100%;height:fit-content;box-shadow:0 24px 80px rgba(0,0,0,.45)}
@@ -108,13 +118,16 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
 .feature{background:#fff;border:1px solid var(--l);border-radius:10px;padding:22px}
 .feature .num{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;background:var(--n);color:#fff;font-weight:700;margin-bottom:14px}
 @media(max-width:760px){.stats,.feature-grid{grid-template-columns:1fr}.stats{gap:8px}}
+@media(max-width:760px){header .w{gap:10px;padding-top:8px;padding-bottom:8px}.menu-toggle{display:inline-grid;order:1;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--l);border-radius:6px;background:#fff;color:var(--n);cursor:pointer}.menu-toggle svg{width:20px;height:20px}.menu-close{display:none}header .w.nav-open .menu-lines{display:none}header .w.nav-open .menu-close{display:block}header nav{display:none;order:4;flex:0 0 100%;width:100%;flex-direction:column;align-items:stretch;gap:0;white-space:normal;overflow:visible;padding:6px 0 0;border-top:1px solid var(--l)}header .w.nav-open nav{display:flex}header nav a{display:flex;align-items:center;min-height:44px;padding:8px 6px;border-bottom:1px solid var(--l)}header nav a:last-child{border-bottom:0}.br .brand-logo{width:124px;height:42px}header .w>.b{order:2;margin-left:0;padding:8px 10px}}
+@media(max-width:380px){header .w{gap:8px}.br .brand-logo{width:112px;height:40px}.menu-toggle{width:42px;height:42px}header .w>.b{padding:7px 8px;font-size:.9rem}}
 </style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
 <header>
   <div class="w">
-    <a class="br" href="#top">
+    <a class="br" href="index.html"><img class="brand-logo" src="logo.svg" alt="FlowTexh">FlowTexh
       <svg class="mk" viewBox="236 188 330 285" aria-hidden="true">
         <defs>
           <linearGradient id="n-flow-gradient" x1="240" y1="410" x2="562" y2="410" gradientUnits="userSpaceOnUse">
@@ -170,14 +183,17 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
         </g>
       </svg>
     </a>
-    <nav>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-lines" d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path class="menu-close" d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+    <nav id="primary-nav" aria-label="Main navigation">
       <a href="about.html">About</a>
       <a href="products.html">Products</a>
       <a href="industries.html">Industries</a>
       <a href="services.html">Services</a>
-      <a href="#faq">FAQ</a>
+      <a href="login.html">Log in</a>
+      <a href="signup.html">Sign up</a>
+      <a href="mailto:sales@flowtexh.com">Contact</a>
     </nav>
-    <a class="b" href="#quote">Get a quote (<span id="n">0</span>)</a>
+    <a class="b" href="index.html#quote">Get a quote</a>
   </div>
 </header>
 
@@ -186,16 +202,16 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
   <section>
     <div class="w two">
       <div>
-        <h1>Right valve. Right actuator. Quoted in minutes.</h1>
-        <p style="margin:18px 0 24px;font-size:1.1rem">Share your process requirements. Our engineers recommend a suitable valve and actuator configuration and prepare your quotation.</p>
+        <h1>Engineered flow control for demanding applications.</h1>
+        <p style="margin:18px 0 24px;font-size:1.1rem">Specify with confidence. FlowTexh helps plant operators, EPC teams and maintenance professionals source the right valve, actuator and accessories for reliable process performance.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <a class="b" href="#quote">Request a quotation</a>
-          <a class="b g" href="products.html">View products</a>
+          <a class="b" href="#quote">Request an engineered quotation</a>
+          <a class="b g" href="products.html">Explore the product range</a>
         </div>
         <div class="stats" aria-label="FlowTexh advantages">
-          <div class="stat"><strong>Fast</strong><span>Technical quotation support</span></div>
-          <div class="stat"><strong>Engineered</strong><span>Application-led selection</span></div>
-          <div class="stat"><strong>Complete</strong><span>Valve, actuator and accessories</span></div>
+          <div class="stat"><strong>Application-led</strong><span>Selection based on your process duty</span></div>
+          <div class="stat"><strong>Integrated</strong><span>Valve, actuator and accessories matched together</span></div>
+          <div class="stat"><strong>Project-ready</strong><span>Technical and commercial support</span></div>
         </div>
       </div>
       <div class="hero-media">
@@ -247,22 +263,22 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
   <section class="alt" id="home-solutions">
     <div class="w">
       <h2>One source for flow-control equipment</h2>
-      <p style="max-width:75ch;margin-bottom:28px">From isolation and control valves to actuators and accessories, FlowTexh helps teams specify the right package for reliable operation.</p>
+      <p style="max-width:75ch;margin-bottom:28px">A valve is only as effective as the package around it. FlowTexh combines product knowledge with application review to help you balance shut-off, control, pressure, temperature, materials, actuation and maintainability from the start.</p>
       <div class="feature-grid">
         <article class="feature">
           <span class="num">01</span>
           <h3>Application review</h3>
-          <p>Media, pressure, temperature and line conditions are reviewed before we recommend equipment.</p>
+          <p>We consider service media, line size, pressure class, temperature, flow conditions and preferred materials before recommending equipment.</p>
         </article>
         <article class="feature">
           <span class="num">02</span>
           <h3>Engineered packages</h3>
-          <p>Valve, actuator, fail action, positioner and accessory choices matched to the process duty.</p>
+          <p>Valve bodies, trims, end connections, actuators, fail actions, positioners and solenoids are matched as one working system.</p>
         </article>
         <article class="feature">
           <span class="num">03</span>
           <h3>Clear quotation support</h3>
-          <p>Receive a practical technical and commercial request with every supplied requirement documented.</p>
+          <p>Receive a practical, traceable request that gives engineering and procurement the information needed to make faster decisions.</p>
         </article>
       </div>
     </div>
@@ -271,7 +287,7 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
   <section id="home-industry">
     <div class="w">
       <h2>Built for demanding industries</h2>
-      <p style="max-width:75ch;margin-bottom:22px">We support projects across process, utility and infrastructure applications.</p>
+      <p style="max-width:75ch;margin-bottom:22px">From critical isolation and process control to steam conditioning and water handling, we support applications where uptime, safety and predictable performance matter.</p>
       <div class="tabs" aria-label="Featured industries">
         <button type="button" aria-pressed="true">Oil &amp; Gas</button>
         <button type="button">Power</button>
@@ -288,11 +304,11 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
   <section id="about" class="alt">
     <div class="w">
       <h2>Engineering-led supply</h2>
-      <p style="max-width:70ch;margin-bottom:28px">FlowTexh supplies control valves, isolation valves, pressure relief valves and actuators. Experienced engineers review your operating conditions before quoting.</p>
+      <p style="max-width:75ch;margin-bottom:28px">The right specification protects availability and total lifecycle cost. FlowTexh supplies control valves, isolation valves, pressure relief valves and actuators with an experienced, requirements-first approach.</p>
       <div class="gr">
-        <div class="card"><h3>1. Share requirements</h3><p>Send media, line size, pressure, temperature or a datasheet.</p></div>
-        <div class="card"><h3>2. Engineer review</h3><p>We check valve type, trim, material and actuation.</p></div>
-        <div class="card"><h3>3. Receive quotation</h3><p>You get a technical and commercial offer to review.</p></div>
+        <div class="card"><h3>1. Define the duty</h3><p>Share the datasheet or key conditions: media, line size, pressure, temperature, flow and control objective.</p></div>
+        <div class="card"><h3>2. Review the package</h3><p>We assess valve type, trim, material, pressure class, end connections and actuator requirements.</p></div>
+        <div class="card"><h3>3. Move forward clearly</h3><p>Receive an organised technical and commercial request that is ready for engineering and procurement review.</p></div>
       </div>
     </div>
   </section>
@@ -320,9 +336,9 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
     <div class="w">
       <h2>Services</h2>
       <div class="gr">
-        <div class="card"><h3>Selection and sizing</h3><p>Datasheet review, valve sizing, and material and trim selection.</p></div>
-        <div class="card"><h3>Actuator pairing</h3><p>Torque or thrust matching, fail-safe action, positioners and solenoids.</p></div>
-        <div class="card"><h3>Spares and replacements</h3><p>Trim parts, gaskets and replacement valve sourcing.</p></div>
+        <div class="card"><h3>Selection and sizing</h3><p>Datasheet review, valve sizing and material or trim selection for shut-off, throttling and severe service.</p></div>
+        <div class="card"><h3>Actuator pairing</h3><p>Torque or thrust matching, fail-safe action, positioners, solenoids and switchboxes selected for dependable operation.</p></div>
+        <div class="card"><h3>Spares and replacements</h3><p>Support for trim parts, gaskets, accessories and replacement valve sourcing during maintenance or retrofit projects.</p></div>
       </div>
     </div>
   </section>
@@ -331,7 +347,8 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
   <section id="quote" class="alt">
     <div class="w">
       <h2>Request a quotation</h2>
-      <p style="margin-bottom:20px">Not sure of the model? Describe the application and we will recommend one.</p>
+      <p style="margin-bottom:20px">Start with the process information you have. If you do not know the model or actuator configuration, describe the application and add as much operating data as possible.</p>
+      <p style="margin-bottom:14px">Products selected from the catalogue: <strong id="n">0</strong></p>
       <form id="f">
         <label>Name<input name="Name" required></label>
         <label>Company<input name="Company" required></label>
@@ -358,10 +375,12 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
   <!-- FAQ -->
   <section id="faq">
     <div class="w">
-      <h2>FAQ</h2>
-      <details><summary>What if I don't know the model number?</summary><p>Send the process details you have. An engineer will ask for anything missing.</p></details>
-      <details><summary>Can I request several items?</summary><p>Yes. Add each product to the same request.</p></details>
-      <details><summary>What affects quotation time?</summary><p>Complete specifications are faster to quote. Special materials or severe service may need more review.</p></details>
+      <h2>Frequently asked questions</h2>
+      <details><summary>What information should I provide for a valve quotation?</summary><p>Useful inputs include media, line size, pressure, temperature, flow or Cv requirement, pressure class, end connections, materials, valve function and applicable specifications.</p></details>
+      <details><summary>What if I do not know the exact model number?</summary><p>Send the process details and, if available, a datasheet or pipeline drawing. FlowTexh can help identify the gaps and recommend an appropriate starting configuration.</p></details>
+      <details><summary>Can you match a valve with an actuator?</summary><p>Yes. The actuator review can include torque or thrust requirements, supply media, voltage or pressure, fail action, speed, position feedback and local accessories.</p></details>
+      <details><summary>Can I request several items in one enquiry?</summary><p>Yes. Use the product catalogue to add items, then include any shared line conditions or separate notes for each valve in the request.</p></details>
+      <details><summary>What affects quotation completeness and lead time?</summary><p>Clear operating data, special material requirements, severe-service conditions, third-party specifications and unusually large or complex packages may require additional engineering review.</p></details>
     </div>
   </section>
 </main>
@@ -421,8 +440,21 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
       </g>
       <text x="400" y="592" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="22" font-weight="600" fill="#FFFFFF">CONTROL VALVES &amp; ACTUATORS</text>
     </svg>
-    <p>Control valves and actuators, selected with engineering support.</p>
-    <p>&copy; 2026 FlowTexh</p>
+    <div class="footer-grid">
+      <div>
+        <img class="footer-logo" src="logo.svg" alt="FlowTexh">
+        <p>Control valves and actuators, selected with engineering support.</p>
+      </div>
+      <div>
+        <h3>Contact sales</h3>
+        <p><a href="mailto:sales@flowtexh.com">sales@flowtexh.com</a></p>
+      </div>
+      <div>
+        <h3>Address</h3>
+        <p>Near Union Bank, Mustafa Colony, BB Road, Shahapur, Karnataka</p>
+      </div>
+    </div>
+    <p style="margin-top:24px">&copy; 2026 FlowTexh</p>
   </div>
 </footer>
 
@@ -438,7 +470,7 @@ dialog#lb::backdrop{background:rgba(11,31,58,.75);backdrop-filter:blur(3px)}
 </dialog>
 
 <script>
-const SALES_EMAIL = ""; // UPDATE: your sales email
+const SALES_EMAIL = "sales@flowtexh.com";
 
 const view = new URLSearchParams(location.search).get("view");
 if (view && ["about", "products", "industries", "services"].includes(view)) {
@@ -608,6 +640,13 @@ const GAL = [
 const $ = id => document.getElementById(id);
 let cat = "All";
 const picked = new Set();
+new URLSearchParams(location.search).getAll("product").forEach(requestedProduct => {
+  if (P.some(product => product[1] === requestedProduct)) picked.add(requestedProduct);
+});
+if (picked.size) {
+  $("sel").value = [...picked].join("\n");
+  $("n").textContent = String(picked.size);
+}
 
 function makeFigure(photo, fallbackKey, title) {
   const [url, label] = photo;
@@ -686,9 +725,15 @@ lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 
 // Industries & Gallery
 $('ind').innerHTML = [
-  'Oil and gas', 'Power generation', 'Water and wastewater', 'Desalination',
-  'Chemicals and fertiliser', 'Mining', 'Food and beverage', 'Pulp and paper'
-].map(i => `<div class="card"><h3>${i}</h3></div>`).join('');
+  ['Oil and gas', 'Isolation and control solutions for upstream, midstream and downstream services.'],
+  ['Power generation', 'Steam, bypass, feedwater and utility applications for reliable plant operation.'],
+  ['Water and wastewater', 'Valve packages for treatment, distribution, pumping and infrastructure duty.'],
+  ['Desalination', 'Corrosion-conscious solutions for seawater intake, RO and brine handling.'],
+  ['Chemicals and fertiliser', 'Material and trim options for corrosive, erosive and severe chemical service.'],
+  ['Mining', 'Heavy-duty isolation and control equipment for abrasive slurry applications.'],
+  ['Food and beverage', 'Cleanable valve configurations for hygienic process and utility systems.'],
+  ['Pulp and paper', 'Flow-control solutions for stock, steam, water and chemical processes.']
+].map(([title, description]) => `<div class="card"><h3>${title}</h3><p>${description}</p></div>`).join('');
 
 $('gal').innerHTML = GAL.map(g => `<div class="gal-card">${makeFigure(g, g[2], g[1])}<h3>${g[1]}</h3></div>`).join('');
 
@@ -702,7 +747,7 @@ $('f').onsubmit = e => {
     $('msg').textContent = 'Opening draft in your email app.';
     location.href = `mailto:${SALES_EMAIL}?subject=${encodeURIComponent('Quotation request')}&body=${encodeURIComponent(t)}`;
   } else {
-    $('msg').textContent = 'Not sent yet. Copy this text and send it to FlowTexh.';
+    $('msg').textContent = 'Not sent yet. Copy this text and send it to sales@flowtexh.com.';
   }
 };
 

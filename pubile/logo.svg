@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 60" role="img" aria-labelledby="title">
+  <title id="title">FlowTexh</title>
+  <defs>
+    <linearGradient id="flow" x1="240" y1="410" x2="562" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#009CF9"/>
+      <stop offset="23%" stop-color="#009CF9"/>
+      <stop offset="37%" stop-color="#0B1F3A"/>
+      <stop offset="53%" stop-color="#0B1F3A"/>
+      <stop offset="67%" stop-color="#009CF9"/>
+      <stop offset="100%" stop-color="#009CF9"/>
+    </linearGradient>
+    <mask id="clearance">
+      <rect width="800" height="800" fill="#fff"/>
+      <path d="M240 415C268 403 298 401 326 410C352 418 376 418 404 407C428 398 452 397 480 399H524V387L562 408L524 429V417H480C454 417 432 419 408 428C378 439 350 437 322 425C294 413 266 412 240 415Z" fill="#000" stroke="#000" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M384 443C414 425 452 421 515 423C464 430 424 434 384 443Z" fill="#000" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g transform="translate(-45.6 -36) scale(.19)">
+    <rect x="386" y="192" width="28" height="13" rx="4" fill="#0B1F3A"/>
+    <path d="M318 231C318 212 352 203 400 203C448 203 482 212 482 231Z" fill="#fff" stroke="#0B1F3A" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M380 204C370 211 365 220 364 231M420 204C430 211 435 220 436 231" fill="none" stroke="#0B1F3A" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M318 246C320 269 344 278 400 278C456 278 480 269 482 246Z" fill="#009CF9" stroke="#0B1F3A" stroke-width="7" stroke-linejoin="round"/>
+    <g fill="#0B1F3A">
+      <rect x="310" y="229" width="180" height="6.5" rx="3.25"/>
+      <rect x="310" y="240" width="180" height="6.5" rx="3.25"/>
+      <rect x="394" y="278" width="12" height="48"/>
+      <rect x="383" y="301" width="34" height="8" rx="3"/>
+      <rect x="354" y="325" width="92" height="9" rx="4"/>
+      <rect x="366" y="338" width="68" height="8" rx="3.5"/>
+    </g>
+    <g mask="url(#clearance)">
+      <path d="M375 345V374M425 345V374" stroke="#0B1F3A" stroke-width="10"/>
+      <path d="M324 391H353M324 445H353M447 391H476M447 445H476" stroke="#0B1F3A" stroke-width="11"/>
+      <circle cx="400" cy="418" r="54" fill="none" stroke="#0B1F3A" stroke-width="11"/>
+      <g fill="#0B1F3A">
+        <rect x="294" y="368" width="10" height="100" rx="4"/>
+        <rect x="311" y="368" width="15" height="100" rx="4"/>
+        <rect x="474" y="368" width="15" height="100" rx="4"/>
+        <rect x="496" y="368" width="10" height="100" rx="4"/>
+      </g>
+    </g>
+    <path d="M356 409C374 411 392 404 405 394C398 410 378 420 356 415Z" fill="#F2631D"/>
+    <path d="M240 415C268 403 298 401 326 410C352 418 376 418 404 407C428 398 452 397 480 399H524V387L562 408L524 429V417H480C454 417 432 419 408 428C378 439 350 437 322 425C294 413 266 412 240 415Z" fill="url(#flow)"/>
+    <path d="M384 443C414 425 452 421 515 423C464 430 424 434 384 443Z" fill="#009CF9"/>
+  </g>
+  <text x="76" y="45" fill="#0B1F3A" font-family="Montserrat,Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="-1">FlowTexh</text>
+</svg>

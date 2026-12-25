@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign up | FlowTexh</title>
+  <meta name="description" content="Create a FlowTexh business account with your company and contact details.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root{--n:#0B1F3A;--c:#009CF9;--o:#F2631D;--s:#F4F7FA;--l:#DCE4EE;--m:#4A5A70}
+    *{box-sizing:border-box;margin:0}
+    body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--n);background:#fff}
+    h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.2}
+    h1{font-size:clamp(2rem,5vw,3rem)}
+    h2{font-size:1.8rem;margin-bottom:12px}
+    p{color:var(--m)}
+    a{color:inherit;text-decoration:none}
+    header{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--l);z-index:10}
+    .w{max-width:1160px;margin:auto;padding:0 20px}
+    header .w{display:flex;align-items:center;gap:20px;min-height:70px;flex-wrap:wrap}
+    .brand{margin-right:auto}
+    .brand-logo{display:block;width:170px;height:50px;object-fit:contain}.menu-toggle{display:none}
+    nav{display:flex;gap:20px;flex-wrap:wrap;font-size:.95rem;font-weight:600}
+    nav a:hover,nav a[aria-current=page]{color:var(--c)}
+    .b{display:inline-flex;align-items:center;justify-content:center;background:var(--c);color:var(--n);border:1px solid var(--c);border-radius:6px;padding:10px 18px;font:600 .95rem Inter,system-ui,sans-serif;cursor:pointer}
+    section{padding:56px 0}
+    .intro{background:linear-gradient(110deg,var(--n),#173c68);color:#fff;padding:56px 0}
+    .eyebrow{color:#8ed5ff;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .intro p{max-width:70ch;margin-top:14px;color:#d5deea}
+    .signup-section{background:var(--s)}
+    .signup-layout{max-width:1080px;display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:start}
+    .signup-aside{padding:16px 8px 0 0}
+    .signup-aside h2{font-size:clamp(1.7rem,3vw,2.25rem);margin:12px 0}
+    .signup-aside>p{max-width:38ch}
+    .benefits{list-style:none;padding:0;margin-top:30px;display:grid;gap:18px}
+    .benefits li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+    .benefit-number{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#dceffc;color:var(--n);font-weight:700}
+    .benefits strong,.benefits li>div span{display:block}
+    .benefits li>div span{font-size:.88rem;color:var(--m);margin-top:2px}
+    .signup-card{background:#fff;border:1px solid var(--l);border-radius:14px;padding:clamp(22px,4vw,38px);box-shadow:0 16px 42px rgba(11,31,58,.09)}
+    .form-heading{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--l)}
+    .form-heading h2{font-size:1.55rem;margin:10px 0 6px}
+    .form-heading p{font-size:.92rem}
+    .form-label{display:inline-flex;align-items:center;gap:8px;color:var(--m);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .form-label span{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--n);color:#fff;font-size:.7rem;letter-spacing:0}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+    label{display:grid;align-content:start;gap:7px;font-size:.88rem;font-weight:600}
+    input{width:100%;min-height:46px;font:inherit;padding:10px 12px;border:1px solid #cbd6e2;border-radius:7px;color:var(--n);background:#fff;transition:border-color .15s,box-shadow .15s}
+    input:hover{border-color:#9cacc0}
+    input:focus{outline:0;border-color:var(--c);box-shadow:0 0 0 3px rgba(0,156,249,.18)}
+    .hint{font-size:.8rem;font-weight:400;color:var(--m)}
+    .full{grid-column:1/-1}
+    .submit-row{display:grid;gap:10px;margin-top:4px}
+    .submit-row .b{width:100%;min-height:48px;font-size:1rem}
+    #form-status{min-height:1.4em;font-size:.88rem;font-weight:600;color:#9a3412}
+    .notice{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:.83rem;margin-top:8px;padding:14px;background:#f2f7fb;border:1px solid #dceaf5;border-radius:8px}
+    .notice-mark{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#dceffc;color:var(--n);font-size:.8rem;font-weight:700}
+    footer{background:var(--n);color:#fff;padding:34px 0}
+    footer p{color:#c5d1e0}
+    .footer-logo{display:block;width:170px;height:50px;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:10px}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:24px;align-items:start}
+    .footer-grid h3{margin-bottom:8px}
+    footer a{color:#fff;text-decoration:underline}
+    :focus-visible{outline:3px solid var(--o);outline-offset:2px}
+    @media(max-width:900px){.signup-layout{grid-template-columns:1fr;max-width:760px}.signup-aside{padding:0}.benefits{grid-template-columns:repeat(3,1fr);gap:14px}.benefits li{grid-template-columns:1fr;gap:8px}}
+    @media(max-width:760px){header nav{display:none}.footer-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){form{grid-template-columns:1fr}.full{grid-column:auto}.intro{padding:44px 0}.benefits{grid-template-columns:1fr}.benefits li{grid-template-columns:34px 1fr}.signup-card{padding:22px 18px}}
+    @media(max-width:760px){header .w{gap:10px;padding-top:8px;padding-bottom:8px}.menu-toggle{display:inline-grid;order:1;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--l);border-radius:6px;background:#fff;color:var(--n);cursor:pointer}.menu-toggle svg{width:20px;height:20px}.menu-close{display:none}header .w.nav-open .menu-lines{display:none}header .w.nav-open .menu-close{display:block}header nav{display:none;order:4;flex:0 0 100%;width:100%;flex-direction:column;align-items:stretch;gap:0;white-space:normal;overflow:visible;padding:6px 0 0;border-top:1px solid var(--l)}header .w.nav-open nav{display:flex}header nav a{display:flex;align-items:center;min-height:44px;padding:8px 6px;border-bottom:1px solid var(--l)}header nav a:last-child{border-bottom:0}.brand-logo{width:124px;height:42px}header .w>.b{order:2;margin-left:0;padding:8px 10px}}
+    @media(max-width:380px){header .w{gap:8px}.brand-logo{width:112px;height:40px}.menu-toggle{width:42px;height:42px}header .w>.b{padding:7px 8px;font-size:.9rem}}
+  </style>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="w">
+      <a class="brand" href="index.html"><img class="brand-logo" src="logo.svg" alt="FlowTexh"></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-lines" d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path class="menu-close" d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+      <nav id="primary-nav" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="industries.html">Industries</a>
+        <a href="services.html">Services</a>
+        <a href="login.html">Log in</a>
+        <a href="signup.html" aria-current="page">Sign up</a>
+        <a href="mailto:sales@flowtexh.com">Contact</a>
+      </nav>
+      <a class="b" href="index.html#quote">Get a quote</a>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="w">
+        <p class="eyebrow">FlowTexh business portal</p>
+        <h1 style="margin-top:10px">Create your company account</h1>
+        <p>Register your company and contact details to get started with FlowTexh.</p>
+      </div>
+    </section>
+    <section class="signup-section">
+      <div class="w signup-layout">
+        <aside class="signup-aside">
+          <p class="eyebrow" style="color:var(--c)">Business registration</p>
+          <h2>One profile for your company's flow-control needs.</h2>
+          <p>Provide your company details and a concerned person's contact information. Use a valid company email to identify your account.</p>
+          <ul class="benefits">
+            <li><span class="benefit-number">1</span><div><strong>Company details</strong><span>Business name, GSTIN, mobile and location.</span></div></li>
+            <li><span class="benefit-number">2</span><div><strong>Account contact</strong><span>Designate the person responsible for enquiries.</span></div></li>
+            <li><span class="benefit-number">3</span><div><strong>Password setup</strong><span>Choose and confirm a password of at least 12 characters.</span></div></li>
+          </ul>
+        </aside>
+        <div class="signup-card">
+          <div class="form-heading">
+            <span class="form-label"><span>01</span> Account setup</span>
+            <h2>Company registration</h2>
+            <p>All fields are required. Your password is not sent or stored by this page.</p>
+          </div>
+          <form id="signup-form">
+            <div class="form-label full"><span>02</span> Company information</div>
+            <label>
+              Company name
+              <input name="company_name" autocomplete="organization" placeholder="e.g. Acme Process Systems Pvt. Ltd." required>
+            </label>
+            <label>
+              Company GSTIN
+              <input id="gstin" name="gstin" type="text" minlength="15" maxlength="15" pattern="[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]" title="Enter a valid 15-character GSTIN." autocomplete="off" placeholder="e.g. 29ABCDE1234F1Z5" required>
+              <span class="hint">Enter the 15-character GSTIN. Letters are converted to uppercase.</span>
+            </label>
+            <label>
+              Company email ID
+              <input name="company_email" type="email" autocomplete="email" placeholder="e.g. procurement@example.com" required>
+            </label>
+            <label>
+              Company mobile number
+              <input name="company_mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. +91 98765 43210" required>
+              <span class="hint">Include your country code if outside India.</span>
+            </label>
+            <label>
+              Concerned person name
+              <input name="contact_name" autocomplete="name" placeholder="e.g. Ananya Rao" required>
+            </label>
+            <label class="full">
+              Company location
+              <input name="company_location" autocomplete="address-level2" placeholder="e.g. Shahapur, Karnataka" required>
+            </label>
+            <div class="form-label full"><span>03</span> Create password</div>
+            <label>
+              Password
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" placeholder="Create a 12+ character password" required>
+              <span class="hint">Use at least 12 characters.</span>
+            </label>
+            <label>
+              Confirm password
+              <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="12" placeholder="Re-enter your password" required>
+            </label>
+            <div class="full">
+              <div class="submit-row">
+                <button class="b" type="submit">Create account</button>
+                <p id="form-status" role="status" aria-live="polite" hidden></p>
+              </div>
+              <p class="notice"><span class="notice-mark" aria-hidden="true">i</span><span>Account creation is not connected yet. Submitting this form will not send or store your information.</span></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="w">
+      <div class="footer-grid">
+        <div><img class="footer-logo" src="logo.svg" alt="FlowTexh"><p>Control valves and actuators, selected with engineering support.</p></div>
+        <div><h3>Contact sales</h3><p><a href="mailto:sales@flowtexh.com">sales@flowtexh.com</a></p></div>
+        <div><h3>Address</h3><p>Near Union Bank, Mustafa Colony, BB Road, Shahapur, Karnataka</p></div>
+      </div>
+      <p style="margin-top:24px">&copy; 2026 FlowTexh</p>
+    </div>
+  </footer>
+  <script>
+    const form = document.getElementById('signup-form');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirm-password');
+    const status = document.getElementById('form-status');
+
+    function validatePasswords() {
+      confirmPassword.setCustomValidity(
+        confirmPassword.value && confirmPassword.value !== password.value
+          ? 'Passwords do not match.'
+          : ''
+      );
+    }
+
+    password.addEventListener('input', validatePasswords);
+    confirmPassword.addEventListener('input', validatePasswords);
+    document.getElementById('gstin').addEventListener('input', event => {
+      event.target.value = event.target.value.toUpperCase();
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      validatePasswords();
+      if (!form.reportValidity()) return;
+      status.hidden = false;
+      status.textContent = 'Account creation is unavailable. Your details were not sent or stored.';
+    });
+  </script>
+</body>
+</html>
